@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENGAGE360 | Customer Intelligence & Campaign Automation</title>
+<style>
+:root{--bg:#f4f7f6;--panel:#fff;--ink:#172a25;--muted:#71817b;--line:#e4ebe7;--green:#176b50;--green2:#e7f4ee;--amber:#a96b12;--amberbg:#fff4df;--red:#b54747;--redbg:#fff0ef;--blue:#356c9d;--bluebg:#edf5fc;--shadow:0 8px 28px rgba(26,57,44,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}.sidebar{background:#102d25;color:#e8f3ed;padding:24px 16px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;gap:11px;align-items:center;padding:4px 8px}.logo{width:38px;height:38px;border-radius:12px;background:#d4efe2;color:#14543e;display:grid;place-items:center;font-weight:900;font-size:17px}.brand strong{display:block;font-size:14px;letter-spacing:.2px}.brand small{color:#a9c5b8}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#8da99c;padding:0 10px;margin:8px 0}.nav button{width:100%;border:0;background:transparent;color:#c9ddd3;padding:11px 12px;text-align:left;border-radius:10px;display:flex;gap:12px;align-items:center;cursor:pointer;font:inherit;margin:2px 0}.nav button.active,.nav button:hover{background:#23483b;color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border-top:1px solid #315447;padding:15px 8px;color:#a9c5b8;font-size:11px}.main{min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:3}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;gap:12px;align-items:center}.pill{border-radius:99px;padding:6px 10px;font-size:11px;font-weight:700;background:var(--green2);color:var(--green)}.avatar{width:32px;height:32px;border-radius:50%;background:#e4eee9;display:grid;place-items:center;font-weight:700;color:var(--green)}
+.content{padding:28px 30px;max-width:1500px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.pagehead h1{font-size:25px;letter-spacing:-.7px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 13px;font:600 12px inherit;cursor:pointer}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn:hover{filter:brightness(.97)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.metric{padding:17px 18px}.metric .label{color:var(--muted);font-size:11px}.metric .num{font-size:27px;font-weight:750;letter-spacing:-1px;margin:6px 0 2px}.metric .hint{font-size:11px;color:var(--muted)}.metric .mi{float:right;width:32px;height:32px;border-radius:10px;background:#edf5f0;display:grid;place-items:center;color:var(--green)}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}.panel{padding:18px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h3{font-size:14px;margin:0}.muted{color:var(--muted)}.tiny{font-size:11px}.barrow{display:grid;grid-template-columns:120px 1fr 38px;gap:10px;align-items:center;margin:14px 0;font-size:12px}.bar{height:8px;border-radius:20px;background:#edf1ef;overflow:hidden}.bar span{display:block;height:100%;border-radius:20px;background:#27815e}.bar.amber span{background:#d49a3c}.bar.blue span{background:#5b91bf}
+.feeditem{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid #eef2ef}.feeditem:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:#31956b;margin-top:5px;flex:none}.feeditem b{font-size:12px}.feeditem p{margin:2px 0 0;color:var(--muted);font-size:11px}.status{display:inline-flex;align-items:center;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:700}.green{background:var(--green2);color:var(--green)}.yellow{background:var(--amberbg);color:var(--amber)}.red{background:var(--redbg);color:var(--red)}.blue{background:var(--bluebg);color:var(--blue)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th{text-align:left;color:#64756e;font-size:10px;text-transform:uppercase;letter-spacing:.5px;background:#f8faf9;padding:11px 12px;border-bottom:1px solid var(--line)}td{padding:11px 12px;border-bottom:1px solid #edf1ef}tr:last-child td{border-bottom:0}.empty{padding:30px;text-align:center;color:var(--muted)}
+.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-bottom:17px}.tab{border:0;background:none;padding:10px 13px;color:var(--muted);cursor:pointer;font:600 12px inherit;border-bottom:2px solid transparent}.tab.active{color:var(--green);border-color:var(--green)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:12px}.field textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}.rulebox{border:1px solid var(--line);border-radius:11px;padding:14px;margin:10px 0}.rulebox h4{margin:0 0 8px;font-size:13px}.sms{background:#f0f5f2;border-radius:12px;padding:13px;font-size:12px;max-width:460px;white-space:pre-wrap}.tag{display:inline-block;background:#f0f4f2;border-radius:6px;padding:3px 6px;margin:2px;font-size:10px;color:#50635a}.notice{background:#fff8e9;border:1px solid #f3e2bc;color:#7a571a;padding:12px 14px;border-radius:10px;font-size:12px;margin-bottom:16px}.successnote{background:#edf7f1;border:1px solid #d4eadc;color:#225d42;padding:12px 14px;border-radius:10px;font-size:12px;margin-bottom:16px}.hidden{display:none!important}.toggle{accent-color:var(--green)}.kpirow{display:flex;gap:20px;flex-wrap:wrap}.kpirow span{font-size:11px;color:var(--muted)}.kpirow b{display:block;color:var(--ink);font-size:19px}
+@media(max-width:1000px){.app{grid-template-columns:72px 1fr}.sidebar{padding:18px 9px}.brand{padding:0;justify-content:center}.brand>div:last-child,.navlabel,.nav button .navtext,.sidefoot{display:none}.nav button{justify-content:center;padding:12px 4px}.cards{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{position:sticky;top:0;z-index:5;flex-direction:row;padding:8px;overflow:auto}.brand{display:none}.nav{display:flex;gap:4px}.nav button{width:auto;min-width:46px;margin:0}.topbar{height:56px;padding:0 15px}.content{padding:19px 14px}.pagehead{display:block}.actions{margin-top:13px}.cards{gap:9px}.metric{padding:13px}.metric .num{font-size:22px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">E</div><div><strong>ENGAGE360</strong><small>Customer Intelligence & Automation</small></div></div>
+ <div class="nav">
+  <div class="navlabel">Workspace</div>
+  <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="navtext">Overview</span></button>
+  <button data-page="feed"><span class="ico">⇅</span><span class="navtext">Report feeds</span></button>
+  <button data-page="subscribers"><span class="ico">♙</span><span class="navtext">Subscribers</span></button>
+  <button data-page="segments"><span class="ico">◉</span><span class="navtext">Segments & rules</span></button>
+  <div class="navlabel">Commercial</div>
+  <button data-page="products"><span class="ico">▣</span><span class="navtext">Product eligibility</span></button>
+  <button data-page="campaigns"><span class="ico">✉</span><span class="navtext">SMS campaigns</span></button>
+  <button data-page="campaignManager"><span class="ico">⚙</span><span class="navtext">Campaign manager</span></button>
+  <button data-page="reports"><span class="ico">▤</span><span class="navtext">Analytics & audit</span></button>
+  <div class="navlabel">Administration</div>
+  <button data-page="settings"><span class="ico">⚙</span><span class="navtext">Data & settings</span></button>
+ </div>
+ <div class="sidefoot">ENGAGE360 · VERSION 1.0<br>SIMULATION ENVIRONMENT<br>All data and transactions are simulated.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb"><strong style="color:var(--ink);letter-spacing:.4px">ENGAGE360</strong> &nbsp; / &nbsp; <b id="crumb">Overview</b></div><div class="topright"><span class="pill">● SIMULATION MODE</span><div class="avatar">A</div></div></header>
+ <div class="content">
+  <section id="page-dashboard" class="page">
+   <div class="pagehead"><div><h1>ENGAGE360 Overview</h1><div class="sub">Customer intelligence, multi-campaign orchestration and automated engagement.</div></div><div class="actions"><button class="btn" onclick="resetDemo()">Reset demo</button><button class="btn primary" onclick="runFeed()">▶ Simulate new report feed</button></div></div>
+   <div class="notice"><b>Simulation only.</b> This prototype uses sample subscribers and simulated product/SMS actions. It does not connect to an operator BSS/OCS, live SMS gateway or Google account.</div>
+   <div class="cards">
+    <div class="card metric"><span class="mi">♙</span><div class="label">Subscribers processed</div><div class="num" id="m-subs">12</div><div class="hint">Latest accepted report</div></div>
+    <div class="card metric"><span class="mi">✉</span><div class="label">SMS generated</div><div class="num" id="m-sms">0</div><div class="hint">Eligible opted-in customers</div></div>
+    <div class="card metric"><span class="mi">▣</span><div class="label">Product recommendations</div><div class="num" id="m-offers">0</div><div class="hint">Eligible add-on matches</div></div>
+    <div class="card metric"><span class="mi">⚡</span><div class="label">Exceptions / suppressed</div><div class="num" id="m-exceptions">0</div><div class="hint">Consent, eligibility or priority</div></div>
+   </div>
+   <div class="cols">
+    <div class="panel"><div class="panelhead"><h3>Customer segments detected</h3><span class="tiny muted">Current report</span></div><div id="segmentBars"></div></div>
+    <div class="panel"><div class="panelhead"><h3>Live activity stream</h3><span class="status green">Simulation</span></div><div id="activity"></div></div>
+   </div>
+   <div class="panel"><div class="panelhead"><h3>Latest generated customer actions</h3><button class="btn" onclick="go('campaigns')">View SMS queue →</button></div><div class="tablewrap"><table><thead><tr><th>Subscriber</th><th>Detected segment</th><th>Recommended offer</th><th>SMS status</th><th>Reason</th></tr></thead><tbody id="latestActions"></tbody></table></div></div>
+  </section>
+  <section id="page-feed" class="page hidden">
+   <div class="pagehead"><div><h1>Report feeds</h1><div class="sub">Simulate incoming reports from external billing, charging and usage systems.</div></div><div class="actions"><button class="btn primary" onclick="runFeed()">▶ Process latest report</button></div></div>
+   <div class="cols">
+    <div class="panel"><h3>Feed simulator</h3><p class="sub">Run a new batch as if a scheduled report had arrived from another system.</p><div class="rulebox"><h4>Usage & subscriber report</h4><div class="kpirow"><div><b id="feedRows">12</b><span>sample records</span></div><div><b>CSV / XLSX</b><span>supported formats</span></div><div><b>Scheduled</b><span>future connector mode</span></div></div><br><button class="btn primary" onclick="runFeed()">Ingest and process report</button></div><div class="notice">Google Sheets can be used as the source workbook. In this standalone demo, download the workbook, edit it in Google Sheets, export CSV/XLSX, then upload it here. Live synchronisation needs a Google Sheets API / Apps Script connector.</div></div>
+    <div class="panel"><h3>Upload external report</h3><p class="sub">Import a subscriber CSV to replace or refresh the sample subscriber dataset.</p><div class="field"><label>Subscriber usage CSV</label><input id="subFile" type="file" accept=".csv,text/csv"></div><br><button class="btn primary" onclick="importSubscribers()">Import subscriber CSV</button><p class="tiny muted">Required columns: subscriber_id, segment, plan, account_status, balance_bnd, last_activity_days, data_allowance_gb, data_used_gb, voice_allowance_min, voice_used_min, addon_purchases_90d, marketing_opt_in.</p><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="field"><label>Add-on catalogue CSV</label><input id="addonFile" type="file" accept=".csv,text/csv"></div><br><button class="btn" onclick="importAddons()">Import add-on catalogue</button></div>
+   </div>
+   <div class="panel"><div class="panelhead"><h3>Ingestion history</h3><span class="tiny muted">Local demo event log</span></div><div class="tablewrap"><table><thead><tr><th>Report ID</th><th>Source</th><th>Records</th><th>Result</th><th>Processed at</th></tr></thead><tbody id="feedHistory"></tbody></table></div></div>
+  </section>
+  <section id="page-subscribers" class="page hidden">
+   <div class="pagehead"><div><h1>Subscriber intelligence</h1><div class="sub">Inspect customer usage, account status, behaviour and marketing eligibility.</div></div><div class="actions"><input id="subSearch" placeholder="Search subscriber…" oninput="renderSubscribers()" style="border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:12px"></div></div>
+   <div class="panel"><div class="tablewrap"><table><thead><tr><th>Subscriber</th><th>Segment</th><th>Plan</th><th>Status</th><th>Balance</th><th>Data used</th><th>Voice used</th><th>Last active</th><th>Marketing</th></tr></thead><tbody id="subscriberRows"></tbody></table></div></div>
+  </section>
+  <section id="page-segments" class="page hidden">
+   <div class="pagehead"><div><h1>Segments & automation rules</h1><div class="sub">Configure how subscriber behaviour becomes a customer segment and campaign action.</div></div></div>
+   <div class="cols"><div class="panel"><h3>Current rule set</h3><div id="rulesList"></div></div><div class="panel"><h3>Rule priority & suppression</h3><p class="sub">One primary promotional message per subscriber per report run. Priority prevents overlapping campaigns from spamming a customer.</p><div class="rulebox"><b>1. No marketing consent</b><p class="tiny muted">Suppress all promotional SMS.</p></div><div class="rulebox"><b>2. Inactive / reactivation</b><p class="tiny muted">Prioritise reactivation over add-on offers.</p></div><div class="rulebox"><b>3. No credit / low credit</b><p class="tiny muted">Prioritise recharge reminder.</p></div><div class="rulebox"><b>4. Usage-based upsell</b><p class="tiny muted">Recommend data or voice add-ons.</p></div></div></div>
+   <div class="panel"><h3>Adjust thresholds</h3><div class="formgrid"><div class="field"><label>High data usage threshold (%)</label><input type="number" id="dataThreshold" min="1" max="100" value="85"></div><div class="field"><label>High voice usage threshold (%)</label><input type="number" id="voiceThreshold" min="1" max="100" value="85"></div><div class="field"><label>Inactive after (days)</label><input type="number" id="inactiveDays" min="1" value="30"></div><div class="field"><label>Low balance threshold (BND)</label><input type="number" id="lowBalance" min="0" step=".1" value="2"></div></div><br><button class="btn primary" onclick="saveRules()">Save automation thresholds</button></div>
+  </section>
+  <section id="page-products" class="page hidden">
+   <div class="pagehead"><div><h1>Product eligibility control</h1><div class="sub">Central simulated view of add-on availability by customer segment.</div></div><div class="actions"><button class="btn" onclick="exportEligibility()">Export eligibility CSV</button></div></div>
+   <div class="notice">Changes here update the simulator's local product eligibility matrix only. Live product-system write-back is not connected.</div>
+   <div class="panel"><div class="tablewrap"><table><thead><tr><th>Segment</th><th>Add-on</th><th>Price</th><th>Current availability</th><th>Change</th></tr></thead><tbody id="eligibilityRows"></tbody></table></div></div>
+  </section>
+  <section id="page-campaigns" class="page hidden">
+   <div class="pagehead"><div><h1>Personalised SMS campaigns</h1><div class="sub">Generated messages, recommended add-ons and delivery simulation.</div></div><div class="actions"><button class="btn" onclick="exportSMS()">Export SMS queue</button><button class="btn primary" onclick="simulateSend()">Simulate SMS dispatch</button></div></div>
+   <div class="notice">No messages are sent to real phone numbers. Dispatch changes the local queue status to “Simulated sent”.</div>
+   <div class="panel"><div class="panelhead"><h3>Generated SMS queue</h3><span class="tiny muted" id="queueCount">0 messages</span></div><div class="tablewrap"><table><thead><tr><th>Subscriber</th><th>Segment</th><th>Personalised SMS</th><th>Offer</th><th>Characters</th><th>Status</th></tr></thead><tbody id="smsRows"></tbody></table></div></div>
+  </section>
+  <section id="page-campaignManager" class="page hidden">
+   <div class="pagehead"><div><h1>Campaign manager</h1><div class="sub">Manage multiple campaigns and control their simulated execution status.</div></div></div>
+   <div class="notice"><b>Simulation only.</b> Campaign status controls this local prototype. No live product API or SMS gateway is called.</div>
+   <div class="panel">
+    <div class="panelhead"><div><h3>Campaign 002 · With Credit, No Add-on</h3><div class="tiny muted">Active Easi subscribers with positive credit and no add-on purchase in the last 30 days.</div></div><span id="c002StatusBadge" class="status green">Open</span></div>
+    <div class="formgrid">
+     <div class="field"><label for="c002Status">Campaign status</label><select id="c002Status" onchange="saveCampaignStatus()"><option value="draft">Draft</option><option value="open" selected>Open / Active</option><option value="paused">Paused</option><option value="closed">Closed</option></select></div>
+     <div class="field"><label for="c002Sequence">Reward sequence</label><select id="c002Sequence" onchange="saveCampaignSequence()"><option value="progressive">Progressive weekly</option><option value="restart" selected>Restart weekly from Week 1</option><option value="stop_purchase">Stop after purchase</option></select></div>
+    </div>
+    <p class="tiny muted" id="c002StatusHelp">Open: this campaign is available for simulated automated execution.</p>
+   </div>
+   <div class="panel" style="margin-top:16px"><div class="panelhead"><h3>Campaign register</h3><span class="tiny muted">Multi-campaign workspace</span></div><div class="tablewrap"><table><thead><tr><th>Campaign</th><th>Audience</th><th>Reward logic</th><th>Status</th></tr></thead><tbody><tr><td><b>Campaign 001 · Easi BTL</b></td><td>BOM1 / BOM2 / BOM3 purchase groups</td><td>Three-month purchase frequency</td><td><span class="status blue">Draft configuration</span></td></tr><tr><td><b>Campaign 002 · With Credit, No Add-on</b></td><td>Active Easi, positive balance, no add-on in 30 days</td><td>Weekly reward selected by current balance band</td><td><span id="c002RegisterStatus" class="status green">Open</span></td></tr></tbody></table></div></div>
+  </section>
+  <section id="page-reports" class="page hidden">
+   <div class="pagehead"><div><h1>Analytics & audit trail</h1><div class="sub">Understand what the automation decided, why it acted and what it suppressed.</div></div><div class="actions"><button class="btn" onclick="exportAudit()">Export audit CSV</button></div></div>
+   <div class="cards"><div class="card metric"><div class="label">Generated messages</div><div class="num" id="r-sms">0</div></div><div class="card metric"><div class="label">Simulated sent</div><div class="num" id="r-sent">0</div></div><div class="card metric"><div class="label">Suppressed</div><div class="num" id="r-supp">0</div></div><div class="card metric"><div class="label">Offer value potential</div><div class="num" id="r-value">BND 0</div></div></div>
+   <div class="panel"><div class="panelhead"><h3>Decision audit</h3><span class="tiny muted">Every customer evaluated</span></div><div class="tablewrap"><table><thead><tr><th>Time</th><th>Subscriber</th><th>Detected segment</th><th>Decision</th><th>Reason</th><th>Recommended offer</th></tr></thead><tbody id="auditRows"></tbody></table></div></div>
+  </section>
+  <section id="page-settings" class="page hidden">
+   <div class="pagehead"><div><h1>Data & settings</h1><div class="sub">Manage demo data, download starter templates and inspect the integration approach.</div></div></div>
+   <div class="cols"><div class="panel"><h3>Starter data workbook</h3><p class="sub">Four tabs: Subscribers, Usage Reports, Add-on Catalogue and Product Eligibility.</p><a class="btn primary" href="telecom_simulator_data_template.xlsx" download>Download Excel / Google Sheets template</a><p class="tiny muted">Upload the workbook into Google Sheets if you want to edit the simulated source data there.</p><br><button class="btn" onclick="downloadJSON()">Export current simulator data (JSON)</button></div><div class="panel"><h3>Integration readiness</h3><div class="feeditem"><span class="dot"></span><div><b>CSV/XLSX import</b><p>Available in this prototype.</p></div></div><div class="feeditem"><span class="dot" style="background:#d39b40"></span><div><b>Google Sheets live connector</b><p>Not connected. Requires Google authorisation and API / Apps Script endpoint.</p></div></div><div class="feeditem"><span class="dot" style="background:#d39b40"></span><div><b>Operator usage / billing API</b><p>Simulated. Requires approved system integration.</p></div></div><div class="feeditem"><span class="dot" style="background:#d39b40"></span><div><b>SMS gateway / product write-back</b><p>Simulated only. Requires authorised production APIs.</p></div></div></div></div>
+   <div class="panel"><h3>Prototype scope & safeguards</h3><p class="sub">This is a browser-based proof of concept. It uses sample data, local browser memory and simulated execution. Do not upload identifiable live subscriber information into this demo. For a production system, data access, consent, authentication, role permissions, encryption, audit retention, approval workflows and rollback must be implemented.</p></div>
+  </section>
+ </div>
+</main>
+</div>
+<script>
+// ENGAGE360 simulation dataset
+const initialSubs = [{"subscriber_id": "SUB1001", "segment": "Prepaid", "plan": "Basic 10", "account_status": "Active", "balance_bnd": 0, "last_activity_days": 0, "data_allowance_gb": 10, "data_used_gb": 9.4, "voice_allowance_min": 100, "voice_used_min": 42, "sms_allowance": 100, "sms_used": 12, "addon_purchases_90d": 0, "marketing_opt_in": "Yes"}, {"subscriber_id": "SUB1002", "segment": "Prepaid", "plan": "Basic 10", "account_status": "Active", "balance_bnd": 0.5, "last_activity_days": 2, "data_allowance_gb": 10, "data_used_gb": 2.1, "voice_allowance_min": 100, "voice_used_min": 18, "sms_allowance": 100, "sms_used": 5, "addon_purchases_90d": 0, "marketing_opt_in": "Yes"}, {"subscriber_id": "SUB1003", "segment": "Postpaid", "plan": "Plus 30", "account_status": "Active", "balance_bnd": 8, "last_activity_days": 0, "data_allowance_gb": 30, "data_used_gb": 28.2, "voice_allowance_min": 500, "voice_used_min": 420, "sms_allowance": 300, "sms_used": 40, "addon_purchases_90d": 3, "marketing_opt_in": "Yes"}, {"subscriber_id": "SUB1004", "segment": "Prepaid", "plan": "Basic 10", "account_status": "Inactive", "balance_bnd": 1.2, "last_activity_days": 45, "data_allowance_gb": 10, "data_used_gb": 0, "voice_allowance_min": 100, "voice_used_min": 0, "sms_allowance": 100, "sms_used": 0, "addon_purchases_90d": 1, "marketing_opt_in": "Yes"}, {"subscriber_id": "SUB1005", "segment": "Postpaid", "plan": "Max 50", "account_status": "Active", "balance_bnd": 22, "last_activity_days": 1, "data_allowance_gb": 50, "data_used_gb": 14, "voice_allowance_min": 1000, "voice_used_min": 920, "sms_allowance": 500, "sms_used": 80, "addon_purchases_90d": 4, "marketing_opt_in": "Yes"}, {"subscriber_id": "SUB1006", "segment": "Prepaid", "plan": "Basic 10", "account_status": "Active", "balance_bnd": 0, "last_activity_days": 0, "data_allowance_gb": 10, "data_used_gb": 0.5, "voice_allowance_min": 100, "voice_used_min": 5, "sms_allowance": 100, "sms_used": 2, "addon_purchases_90d": 0, "marketing_opt_in": "No"}, {"subscriber_id": "SUB1007", "segment": "Postpaid", "plan": "Plus 30", "account_status": "Active", "balance_bnd": 5, "last_activity_days": 0, "data_allowance_gb": 30, "data_used_gb": 12, "voice_allowance_min": 500, "voice_used_min": 80, "sms_allowance": 300, "sms_used": 15, "addon_purchases_90d": 0, "marketing_opt_in": "Yes"}, {"subscriber_id": "SUB1008", "segment": "Prepaid", "plan": "Flex 20", "account_status": "Active", "balance_bnd": 0.8, "last_activity_days": 0, "data_allowance_gb": 20, "data_used_gb": 18.5, "voice_allowance_min": 200, "voice_used_min": 35, "sms_allowance": 100, "sms_used": 8, "addon_purchases_90d": 2, "marketing_opt_in": "Yes"}, {"subscriber_id": "SUB1009", "segment": "Prepaid", "plan": "Basic 10", "account_status": "Inactive", "balance_bnd": 0, "last_activity_days": 38, "data_allowance_gb": 10, "data_used_gb": 0, "voice_allowance_min": 100, "voice_used_min": 0, "sms_allowance": 100, "sms_used": 0, "addon_purchases_90d": 0, "marketing_opt_in": "Yes"}, {"subscriber_id": "SUB1010", "segment": "Postpaid", "plan": "Max 50", "account_status": "Active", "balance_bnd": 35, "last_activity_days": 0, "data_allowance_gb": 50, "data_used_gb": 48, "voice_allowance_min": 1000, "voice_used_min": 260, "sms_allowance": 500, "sms_used": 65, "addon_purchases_90d": 2, "marketing_opt_in": "Yes"}, {"subscriber_id": "SUB1011", "segment": "Prepaid", "plan": "Flex 20", "account_status": "Active", "balance_bnd": 3.5, "last_activity_days": 0, "data_allowance_gb": 20, "data_used_gb": 6, "voice_allowance_min": 200, "voice_used_min": 185, "sms_allowance": 100, "sms_used": 10, "addon_purchases_90d": 3, "marketing_opt_in": "Yes"}, {"subscriber_id": "SUB1012", "segment": "Postpaid", "plan": "Plus 30", "account_status": "Active", "balance_bnd": 12, "last_activity_days": 0, "data_allowance_gb": 30, "data_used_gb": 8, "voice_allowance_min": 500, "voice_used_min": 120, "sms_allowance": 300, "sms_used": 20, "addon_purchases_90d": 0, "marketing_opt_in": "Yes"}];
+const initialAddons = [{"addon_id": "DATA5", "addon_name": "5GB Data Booster", "category": "Data", "allowance": "5GB", "price_bnd": 3, "validity_days": 7, "eligible_segments": "Prepaid;Postpaid;Heavy Data", "active": "Yes"}, {"addon_id": "DATA10", "addon_name": "10GB Data Booster", "category": "Data", "allowance": "10GB", "price_bnd": 5, "validity_days": 30, "eligible_segments": "Prepaid;Postpaid;Heavy Data", "active": "Yes"}, {"addon_id": "VOICE200", "addon_name": "200-minute Voice Pack", "category": "Voice", "allowance": "200 minutes", "price_bnd": 4, "validity_days": 30, "eligible_segments": "Prepaid;Postpaid;Heavy Voice", "active": "Yes"}, {"addon_id": "COMBO15", "addon_name": "Combo 15", "category": "Combo", "allowance": "5GB + 100 minutes", "price_bnd": 6, "validity_days": 30, "eligible_segments": "Prepaid;Postpaid;Frequent Add-on Buyer", "active": "Yes"}, {"addon_id": "WEEKEND", "addon_name": "Weekend Data Pack", "category": "Data", "allowance": "3GB weekend", "price_bnd": 2, "validity_days": 2, "eligible_segments": "Prepaid;Heavy Data", "active": "Yes"}, {"addon_id": "WEEKEND3GB7D", "addon_name": "Weekend Data Pack", "category": "Data", "allowance": "3GB", "price_bnd": 5, "validity_days": 7, "eligible_segments": "", "active": "Yes"}];
+const initialEligibility = [{"segment": "Prepaid", "addon_id": "DATA5", "current_setting": "Enabled", "notes": "Default prepaid eligibility"}, {"segment": "Prepaid", "addon_id": "DATA10", "current_setting": "Enabled", "notes": "Default prepaid eligibility"}, {"segment": "Prepaid", "addon_id": "VOICE200", "current_setting": "Disabled", "notes": "Current manual restriction"}, {"segment": "Prepaid", "addon_id": "COMBO15", "current_setting": "Enabled", "notes": ""}, {"segment": "Prepaid", "addon_id": "WEEKEND", "current_setting": "Enabled", "notes": ""}, {"segment": "Postpaid", "addon_id": "DATA5", "current_setting": "Enabled", "notes": ""}, {"segment": "Postpaid", "addon_id": "DATA10", "current_setting": "Enabled", "notes": ""}, {"segment": "Postpaid", "addon_id": "VOICE200", "current_setting": "Enabled", "notes": ""}, {"segment": "Postpaid", "addon_id": "COMBO15", "current_setting": "Disabled", "notes": "Current manual restriction"}, {"segment": "Postpaid", "addon_id": "WEEKEND", "current_setting": "Disabled", "notes": ""}, {"segment": "Heavy Data", "addon_id": "DATA5", "current_setting": "Enabled", "notes": "Usage-triggered segment"}, {"segment": "Heavy Data", "addon_id": "DATA10", "current_setting": "Enabled", "notes": "Usage-triggered segment"}, {"segment": "Heavy Voice", "addon_id": "VOICE200", "current_setting": "Enabled", "notes": "Usage-triggered segment"}, {"segment": "Frequent Add-on Buyer", "addon_id": "COMBO15", "current_setting": "Enabled", "notes": ""}];
+let subs=structuredClone(initialSubs), addons=structuredClone(initialAddons), eligibility=structuredClone(initialEligibility);
+let smsQueue=[], audit=[], activity=[], feedHistory=[], runNo=0, sent=0;
+let cfg={data:85,voice:85,inactive:30,low:2};
+const $=id=>document.getElementById(id);
+const money=n=>"BND "+Number(n||0).toFixed(2);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=({dashboard:"Overview",feed:"Report feeds",subscribers:"Subscribers",segments:"Segments & rules",products:"Product eligibility",campaigns:"SMS campaigns",reports:"Analytics & audit",settings:"Data & settings",campaignManager:"Campaign manager"})[page];renderAll();}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function classify(s){
+ if(Number(s.last_activity_days)>=cfg.inactive)return "Inactive";
+ if(Number(s.balance_bnd)<=0)return "No Credit";
+ if(Number(s.balance_bnd)<=cfg.low)return "Low Credit";
+ let dp=Number(s.data_allowance_gb)>0?100*Number(s.data_used_gb)/Number(s.data_allowance_gb):0;
+ let vp=Number(s.voice_allowance_min)>0?100*Number(s.voice_used_min)/Number(s.voice_allowance_min):0;
+ if(dp>=cfg.data)return "Heavy Data";
+ if(vp>=cfg.voice)return "Heavy Voice";
+ if(Number(s.addon_purchases_90d)>=3)return "Frequent Add-on Buyer";
+ return s.segment||"Standard";
+}
+function offerFor(seg,s){
+ const allowed=eligibility.filter(e=>e.segment===seg&&e.current_setting==="Enabled").map(e=>e.addon_id);
+ let candidates=addons.filter(a=>allowed.includes(a.addon_id)&&a.active==="Yes");
+ if(seg==="Heavy Data")candidates=candidates.filter(a=>a.category==="Data");
+ if(seg==="Heavy Voice")candidates=candidates.filter(a=>a.category==="Voice");
+ if(seg==="Frequent Add-on Buyer")candidates=candidates.filter(a=>a.category==="Combo"||a.category==="Data");
+ if(!candidates.length && ["Heavy Data","Heavy Voice","Frequent Add-on Buyer"].includes(seg)){
+   candidates=addons.filter(a=>a.active==="Yes"&&a.eligible_segments.split(";").includes(seg));
+ }
+ candidates.sort((a,b)=>Number(a.price_bnd)-Number(b.price_bnd));
+ return candidates[0]||null;
+}
+function messageFor(seg,s,offer){
+ const name=offer?offer.addon_name:"our available mobile offers";
+ const price=offer?money(offer.price_bnd):"";
+ const map={
+ "No Credit":`Your balance is BND 0. Top up today to stay connected. Explore available recharge options.`,
+ "Inactive":`We miss you! Reconnect with us and explore ${name}. ${offer?"Available for "+price+".":""}`,
+ "Low Credit":`Your balance is ${money(s.balance_bnd)}. Top up soon to keep enjoying your mobile services.`,
+ "Heavy Data":`You have used ${Math.round(100*s.data_used_gb/Math.max(.01,s.data_allowance_gb))}% of your data allowance. Get ${name} for ${price} and stay connected.`,
+ "Heavy Voice":`You are nearing your voice allowance. Get ${name} for ${price} and enjoy more calling time.`,
+ "Frequent Add-on Buyer":`Thanks for choosing our add-ons. Try ${name} for ${price} to get more from your plan.`,
+ "Prepaid":`Explore our mobile add-ons and find an option that suits your usage.`
+ };
+ return map[seg]||`Discover ${name}${offer?" for "+price:""} and find an option that suits your usage.`;
+}
+function runFeed(){
+ runNo++;smsQueue=[];audit=[];activity.unshift({title:"Report ingestion started",desc:"Simulated usage report RPT-DEMO-"+String(runNo).padStart(3,"0")+" received."});
+ let counts={},supp=0,offers=0,generated=0;
+ const now=new Date().toLocaleString();
+ subs.forEach(s=>{
+  let seg=classify(s);counts[seg]=(counts[seg]||0)+1;
+  let decision="Suppressed",reason="",offer=null,msg="";
+  if(String(s.marketing_opt_in).toLowerCase()!=="yes"){reason="Marketing consent is not enabled.";}
+  else if(seg==="Inactive"){offer=offerFor(seg,s);msg=messageFor(seg,s,offer);decision="SMS generated";reason="No usage for "+s.last_activity_days+" days; reactivation priority.";}
+  else if(seg==="No Credit"){offer=null;msg=messageFor(seg,s,null);decision="SMS generated";reason="Account balance is zero; recharge reminder priority.";}
+  else if(seg==="Low Credit"){offer=null;msg=messageFor(seg,s,null);decision="SMS generated";reason="Balance below configured threshold.";}
+  else if(["Heavy Data","Heavy Voice","Frequent Add-on Buyer"].includes(seg)){
+    offer=offerFor(seg,s);
+    if(offer){msg=messageFor(seg,s,offer);decision="SMS generated";reason="Behaviour matched "+seg+" rule and add-on eligibility.";}
+    else reason="No active eligible add-on is configured for this segment.";
+  } else reason="No campaign rule matched this subscriber.";
+  if(decision==="SMS generated"){generated++;if(offer)offers++;smsQueue.push({subscriber_id:s.subscriber_id,segment:seg,message:msg,offer_id:offer?.addon_id||"",offer_name:offer?.addon_name||"Recharge / reactivation",price:offer?.price_bnd||0,status:"Queued",reason,characters:msg.length});}
+  else supp++;
+  audit.push({time:now,subscriber_id:s.subscriber_id,segment:seg,decision,reason,offer:offer?.addon_name||"—"});
+ });
+ $("m-subs").textContent=subs.length;$("m-sms").textContent=generated;$("m-offers").textContent=offers;$("m-exceptions").textContent=supp;
+ activity.unshift({title:"Automation run completed",desc:`${subs.length} subscribers evaluated · ${generated} SMS generated · ${offers} add-on recommendations · ${supp} suppressed.`});
+ activity=activity.slice(0,10);
+ feedHistory.unshift({id:"RPT-DEMO-"+String(runNo).padStart(3,"0"),source:"Simulated report feed",records:subs.length,result:"Processed",time:now});
+ renderAll();go("dashboard");
+}
+function renderDashboard(){
+ const counts={};subs.forEach(s=>{let c=classify(s);counts[c]=(counts[c]||0)+1;});
+ $("segmentBars").innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="barrow"><span>${esc(k)}</span><div class="bar ${k==="No Credit"||k==="Inactive"?"amber":k==="Heavy Data"?"blue":""}"><span style="width:${100*v/Math.max(1,subs.length)}%"></span></div><b>${v}</b></div>`).join("")||'<div class="empty">No subscriber data loaded.</div>';
+ $("activity").innerHTML=activity.slice(0,6).map(a=>`<div class="feeditem"><span class="dot"></span><div><b>${esc(a.title)}</b><p>${esc(a.desc)}</p></div></div>`).join("")||'<div class="empty">No activity yet. Run a report feed to begin.</div>';
+ $("latestActions").innerHTML=audit.slice(0,8).map(a=>{let q=smsQueue.find(x=>x.subscriber_id===a.subscriber_id);return `<tr><td>${esc(a.subscriber_id)}</td><td>${esc(a.segment)}</td><td>${esc(q?.offer_name||"—")}</td><td><span class="status ${a.decision==="SMS generated"?"green":"yellow"}">${esc(a.decision)}</span></td><td>${esc(a.reason)}</td></tr>`}).join("")||'<tr><td colspan="5" class="empty">No processed actions yet.</td></tr>';
+}
+function renderSubscribers(){
+ let q=($("subSearch")?.value||"").toLowerCase();
+ $("subscriberRows").innerHTML=subs.filter(s=>JSON.stringify(s).toLowerCase().includes(q)).map(s=>`<tr><td><b>${esc(s.subscriber_id)}</b></td><td>${esc(classify(s))}</td><td>${esc(s.plan)}</td><td><span class="status ${s.account_status==="Active"?"green":"yellow"}">${esc(s.account_status)}</span></td><td>${money(s.balance_bnd)}</td><td>${s.data_used_gb}/${s.data_allowance_gb}GB</td><td>${s.voice_used_min}/${s.voice_allowance_min}m</td><td>${s.last_activity_days} days</td><td>${String(s.marketing_opt_in).toLowerCase()==="yes"?"Yes":"No"}</td></tr>`).join("");
+}
+function renderRules(){
+ const rules=[["No Credit","Balance = BND 0","Recharge reminder"],["Inactive","Last activity ≥ "+cfg.inactive+" days","Reactivation message"],["Low Credit","Balance ≤ "+money(cfg.low),"Top-up reminder"],["Heavy Data","Data usage ≥ "+cfg.data+"%","Data add-on recommendation"],["Heavy Voice","Voice usage ≥ "+cfg.voice+"%","Voice add-on recommendation"],["Frequent Add-on Buyer","At least 3 add-on purchases in 90 days","Cross-sell suitable add-on"]];
+ $("rulesList").innerHTML=rules.map(r=>`<div class="rulebox"><h4>${r[0]}</h4><div class="tiny muted">${r[1]}</div><span class="tag">${r[2]}</span></div>`).join("");
+ $("dataThreshold").value=cfg.data;$("voiceThreshold").value=cfg.voice;$("inactiveDays").value=cfg.inactive;$("lowBalance").value=cfg.low;
+}
+function saveRules(){cfg={data:+$("dataThreshold").value,voice:+$("voiceThreshold").value,inactive:+$("inactiveDays").value,low:+$("lowBalance").value};renderRules();activity.unshift({title:"Automation thresholds updated",desc:"New segment thresholds saved in the simulator."});alert("Rules saved. Run a new report feed to apply them.");}
+function renderProducts(){
+ $("eligibilityRows").innerHTML=eligibility.map((e,i)=>{let a=addons.find(x=>x.addon_id===e.addon_id);return `<tr><td>${esc(e.segment)}</td><td><b>${esc(a?.addon_name||e.addon_id)}</b><div class="tiny muted">${esc(e.addon_id)}</div></td><td>${money(a?.price_bnd||0)}</td><td><span class="status ${e.current_setting==="Enabled"?"green":"red"}">${e.current_setting}</span></td><td><select onchange="setEligibility(${i},this.value)" style="border:1px solid var(--line);border-radius:7px;padding:6px"><option ${e.current_setting==="Enabled"?"selected":""}>Enabled</option><option ${e.current_setting==="Disabled"?"selected":""}>Disabled</option></select></td></tr>`}).join("");
+}
+function setEligibility(i,v){eligibility[i].current_setting=v;renderProducts();activity.unshift({title:"Product eligibility changed",desc:eligibility[i].segment+" / "+eligibility[i].addon_id+" set to "+v+" (simulation)."});}
+function renderSMS(){
+ $("queueCount").textContent=smsQueue.length+" messages";
+ $("smsRows").innerHTML=smsQueue.map(q=>`<tr><td><b>${esc(q.subscriber_id)}</b></td><td>${esc(q.segment)}</td><td style="white-space:normal;min-width:260px;max-width:420px">${esc(q.message)}</td><td>${esc(q.offer_name)}</td><td>${q.characters}</td><td><span class="status ${q.status==="Simulated sent"?"green":"yellow"}">${esc(q.status)}</span></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No SMS generated yet. Run a report feed first.</td></tr>';
+}
+function simulateSend(){let n=0;smsQueue.forEach(q=>{if(q.status==="Queued"){q.status="Simulated sent";n++;}});sent+=n;activity.unshift({title:"SMS dispatch simulated",desc:n+" messages marked as simulated sent. No real SMS was transmitted."});renderAll();alert(n+" SMS messages simulated as sent. No real messages were transmitted.");}
+function renderReports(){
+ $("r-sms").textContent=smsQueue.length;$("r-sent").textContent=smsQueue.filter(x=>x.status==="Simulated sent").length;$("r-supp").textContent=audit.filter(x=>x.decision==="Suppressed").length;
+ let val=smsQueue.reduce((n,q)=>n+Number(q.price||0),0);$("r-value").textContent=money(val);
+ $("auditRows").innerHTML=audit.map(a=>`<tr><td>${esc(a.time)}</td><td>${esc(a.subscriber_id)}</td><td>${esc(a.segment)}</td><td><span class="status ${a.decision==="SMS generated"?"green":"yellow"}">${esc(a.decision)}</span></td><td>${esc(a.reason)}</td><td>${esc(a.offer)}</td></tr>`).join("")||'<tr><td colspan="6" class="empty">No audit records yet.</td></tr>';
+}
+function renderFeed(){$("feedRows").textContent=subs.length;$("feedHistory").innerHTML=feedHistory.map(f=>`<tr><td>${esc(f.id)}</td><td>${esc(f.source)}</td><td>${f.records}</td><td><span class="status green">${f.result}</span></td><td>${esc(f.time)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No reports processed yet.</td></tr>';}
+let campaignConfig={c002Status:"open",c002Sequence:"restart"};
+try{const savedCampaignConfig=JSON.parse(localStorage.getItem("telecomCampaignConfig")||"null");if(savedCampaignConfig)campaignConfig={...campaignConfig,...savedCampaignConfig};}catch(e){}
+function saveCampaignConfig(){try{localStorage.setItem("telecomCampaignConfig",JSON.stringify(campaignConfig));}catch(e){}}
+function saveCampaignStatus(){campaignConfig.c002Status=$("c002Status").value;saveCampaignConfig();renderCampaignManager();activity.unshift({title:"Campaign status updated",desc:"Campaign 002 status set to "+campaignConfig.c002Status.toUpperCase()+" (simulation)."});}
+function saveCampaignSequence(){campaignConfig.c002Sequence=$("c002Sequence").value;saveCampaignConfig();activity.unshift({title:"Campaign reward sequence updated",desc:"Campaign 002 sequence set to "+campaignConfig.c002Sequence+" (simulation)."});}
+function renderCampaignManager(){const status=$("c002Status");if(status)status.value=campaignConfig.c002Status;const seq=$("c002Sequence");if(seq)seq.value=campaignConfig.c002Sequence;const labels={draft:"Draft",open:"Open",paused:"Paused",closed:"Closed"};const colors={draft:"blue",open:"green",paused:"yellow",closed:"red"};const badge=$("c002StatusBadge"),register=$("c002RegisterStatus"),help=$("c002StatusHelp");if(badge){badge.className="status "+colors[campaignConfig.c002Status];badge.textContent=labels[campaignConfig.c002Status];}if(register){register.className="status "+colors[campaignConfig.c002Status];register.textContent=labels[campaignConfig.c002Status];}if(help)help.textContent=({draft:"Draft: configure this campaign, but do not execute it.",open:"Open: this campaign is available for simulated automated execution.",paused:"Paused: temporarily prevent new simulated campaign execution.",closed:"Closed: campaign has ended and should not be executed."})[campaignConfig.c002Status];}
+function renderAll(){renderDashboard();renderSubscribers();renderRules();renderProducts();renderSMS();renderReports();renderFeed();renderCampaignManager();}
+function csvParse(text){let lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);return lines.map(line=>{let out=[],cur="",q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){cur+='"';i++;}else if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur="";}else cur+=c;}out.push(cur);return out;});}
+function importSubscribers(){let f=$("subFile").files[0];if(!f)return alert("Choose a subscriber CSV file first.");let r=new FileReader();r.onload=()=>{let rows=csvParse(r.result),h=rows.shift().map(x=>x.trim());let required=["subscriber_id","segment","plan","account_status","balance_bnd","last_activity_days","data_allowance_gb","data_used_gb","voice_allowance_min","voice_used_min","addon_purchases_90d","marketing_opt_in"];let missing=required.filter(x=>!h.includes(x));if(missing.length)return alert("Missing columns: "+missing.join(", "));subs=rows.filter(x=>x.length>1).map(row=>Object.fromEntries(h.map((k,i)=>[k,row[i]??""])));smsQueue=[];audit=[];activity.unshift({title:"Subscriber report imported",desc:subs.length+" records imported from CSV."});renderAll();alert(subs.length+" subscriber records imported. Run the feed to evaluate them.");};r.readAsText(f);}
+function importAddons(){let f=$("addonFile").files[0];if(!f)return alert("Choose an add-on catalogue CSV first.");let r=new FileReader();r.onload=()=>{let rows=csvParse(r.result),h=rows.shift().map(x=>x.trim());addons=rows.filter(x=>x.length>1).map(row=>Object.fromEntries(h.map((k,i)=>[k,row[i]??""])));renderProducts();alert(addons.length+" add-ons imported.");};r.readAsText(f);}
+function downloadCSV(name,rows){let s=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+s],{type:"text/csv"}));a.download=name;a.click();URL.revokeObjectURL(a.href);}
+function exportSMS(){downloadCSV("personalised_sms_queue.csv",[["subscriber_id","segment","message","offer_id","offer_name","status","reason"],...smsQueue.map(q=>[q.subscriber_id,q.segment,q.message,q.offer_id,q.offer_name,q.status,q.reason])]);}
+function exportAudit(){downloadCSV("automation_audit.csv",[["time","subscriber_id","segment","decision","reason","offer"],...audit.map(a=>[a.time,a.subscriber_id,a.segment,a.decision,a.reason,a.offer])]);}
+function exportEligibility(){downloadCSV("product_eligibility.csv",[["segment","addon_id","current_setting","notes"],...eligibility.map(e=>[e.segment,e.addon_id,e.current_setting,e.notes])]);}
+function downloadJSON(){let blob=new Blob([JSON.stringify({subs,addons,eligibility,cfg,smsQueue,audit,feedHistory},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="telecom-simulator-export.json";a.click();URL.revokeObjectURL(a.href);}
+function resetDemo(){if(!confirm("Reset all demo data, rules and generated activity?"))return;subs=structuredClone(initialSubs);addons=structuredClone(initialAddons);eligibility=structuredClone(initialEligibility);smsQueue=[];audit=[];activity=[];feedHistory=[];runNo=0;sent=0;cfg={data:85,voice:85,inactive:30,low:2};$("m-sms").textContent="0";$("m-offers").textContent="0";$("m-exceptions").textContent="0";renderAll();}
+renderAll();
+</script>
+</body></html>
