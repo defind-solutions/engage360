@@ -81,6 +81,19 @@
   <section id="page-campaigns" class="page hidden">
    <div class="pagehead"><div><h1>Personalised SMS campaigns</h1><div class="sub">Generated messages, recommended add-ons and delivery simulation.</div></div><div class="actions"><button class="btn" onclick="exportSMS()">Export SMS queue</button><button class="btn primary" onclick="simulateSend()">Simulate SMS dispatch</button></div></div>
    <div class="notice">No messages are sent to real phone numbers. Dispatch changes the local queue status to “Simulated sent”.</div>
+   <div class="cols">
+    <div class="panel"><div class="panelhead"><h3>SMS automation test console</h3><span class="status blue">SIMULATED</span></div>
+     <p class="sub">Test the campaign dispatch flow without a SIM, SMS provider, phone number or network delivery.</p>
+     <div class="rulebox"><div class="tiny muted">TEST CHANNEL</div><h4 style="margin:5px 0">In-app delivery simulator</h4><p class="tiny muted">Creates a visible test notification and updates the demo outbox. Nothing is sent outside this browser.</p><button class="btn primary" onclick="simulatePushPreview()">▶ Run test notification</button></div>
+     <div class="kpirow"><div><b id="pushGenerated">0</b><span>Test notifications</span></div><div><b id="pushLast">—</b><span>Latest test</span></div></div>
+    </div>
+    <div class="panel"><div class="panelhead"><h3>Customer notification preview</h3><span class="status yellow" id="pushState">Waiting for test</span></div>
+     <div id="pushPreview" style="background:#f4f6f8;border:1px solid var(--line);border-radius:14px;padding:15px;min-height:126px;color:#172a25">
+      <div class="tiny muted">DEMO DEVICE · NOT A REAL PHONE PUSH</div><div class="tiny muted" style="margin-top:20px">Your simulated customer notification will appear here.</div>
+     </div>
+     <div class="tiny muted" style="margin-top:10px">This preview is an in-app simulation, not an operating-system push notification.</div>
+    </div>
+   </div>
    <div class="panel"><div class="panelhead"><h3>Generated SMS queue</h3><span class="tiny muted" id="queueCount">0 messages</span></div><div class="tablewrap"><table><thead><tr><th>Subscriber</th><th>Segment</th><th>Personalised SMS</th><th>Offer</th><th>Characters</th><th>Status</th></tr></thead><tbody id="smsRows"></tbody></table></div></div>
   </section>
   <section id="page-campaignManager" class="page hidden">
@@ -209,7 +222,21 @@ function renderSMS(){
  $("queueCount").textContent=smsQueue.length+" messages";
  $("smsRows").innerHTML=smsQueue.map(q=>`<tr><td><b>${esc(q.subscriber_id)}</b></td><td>${esc(q.segment)}</td><td style="white-space:normal;min-width:260px;max-width:420px">${esc(q.message)}</td><td>${esc(q.offer_name)}</td><td>${q.characters}</td><td><span class="status ${q.status==="Simulated sent"?"green":"yellow"}">${esc(q.status)}</span></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No SMS generated yet. Run a report feed first.</td></tr>';
 }
-function simulateSend(){let n=0;smsQueue.forEach(q=>{if(q.status==="Queued"){q.status="Simulated sent";n++;}});sent+=n;activity.unshift({title:"SMS dispatch simulated",desc:n+" messages marked as simulated sent. No real SMS was transmitted."});renderAll();alert(n+" SMS messages simulated as sent. No real messages were transmitted.");}
+let simulatedPushCount=0;
+function simulatePushPreview(){
+ const q=smsQueue.find(x=>x.status==="Queued")||smsQueue[0];
+ if(!q){alert("No personalised messages yet. Run a report feed first.");return;}
+ simulatedPushCount++;
+ const preview=$("pushPreview");
+ preview.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:12px">ENGAGE360 · TEST MESSAGE</b><span class="tiny muted">just now</span></div><div style="font-weight:700;margin:10px 0 5px;font-size:13px">MyExtras offer for '+esc(q.subscriber_id)+'</div><div style="font-size:12px;line-height:1.5">'+esc(q.message)+'</div><div class="tiny muted" style="margin-top:10px">SIMULATED ONLY · No SMS transmitted</div>';
+ $("pushGenerated").textContent=simulatedPushCount;
+ $("pushLast").textContent=new Date().toLocaleTimeString();
+ $("pushState").textContent="Test preview created";
+ $("pushState").className="status green";
+ activity.unshift({title:"Test notification preview created",desc:"A local-only notification preview was generated for "+q.subscriber_id+"."});
+ renderAll();
+}
+function simulateSend(){let n=0;smsQueue.forEach(q=>{if(q.status==="Queued"){q.status="Simulated sent";q.delivery_channel="Local simulator";q.dispatched_at=new Date().toLocaleString();n++;}});sent+=n;activity.unshift({title:"SMS dispatch simulated",desc:n+" messages moved through the local test outbox. No real SMS was transmitted."});renderAll();alert(n+" messages processed by the local simulator. No real SMS was transmitted.");}
 function renderReports(){
  $("r-sms").textContent=smsQueue.length;$("r-sent").textContent=smsQueue.filter(x=>x.status==="Simulated sent").length;$("r-supp").textContent=audit.filter(x=>x.decision==="Suppressed").length;
  let val=smsQueue.reduce((n,q)=>n+Number(q.price||0),0);$("r-value").textContent=money(val);
