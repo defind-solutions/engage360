@@ -1,26 +1,50 @@
-import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
+name: ENGAGE360 CI and GitHub Pages
 
-const html = readFileSync('index.html', 'utf8');
-const failures = [];
-if (!html.toLowerCase().includes('<!doctype html>')) failures.push('Missing HTML doctype');
-if (!html.includes('</html>')) failures.push('Missing closing </html>');
-if (!html.includes('ENGAGE360')) failures.push('ENGAGE360 branding not found');
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
-for (let i = 0; i < scripts.length; i++) {
-  const code = scripts[i][1].trim();
-  if (!code) continue;
-  try {
-    new vm.Script(code, { filename: `inline-script-${i + 1}.js` });
-  } catch (error) {
-    failures.push(`Inline script ${i + 1}: ${error.message}`);
-  }
-}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-if (failures.length) {
-  console.error('ENGAGE360 validation failed:');
-  for (const failure of failures) console.error(`- ${failure}`);
-  process.exit(1);
-}
-console.log(`ENGAGE360 validation passed. Checked HTML shell and ${scripts.length} inline script block(s).`);
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate portal HTML and inline JavaScript
+        run: node scripts/validate.mjs
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
