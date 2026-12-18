@@ -230,6 +230,41 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
 @media(max-width:850px){.takeup-body{grid-template-columns:1fr}.takeup-visual{border-left:0;border-top:1px solid #e5eee9;padding:8px 0 0;height:54px}}
 @media(max-width:560px){.takeup-window{padding:13px}.takeup-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.takeup-note{font-size:7px}}
 
+
+/* More colour and quick pop-up preview for the live take-up widget */
+.takeup-window{background:linear-gradient(112deg,#f0f8ff 0%,#f3f1ff 37%,#effaf4 72%,#fff7ea 100%)!important;border:1px solid #d8e7ef!important;box-shadow:0 9px 24px rgba(51,83,116,.09)!important}
+.takeup-head h2{color:#183e50!important}
+.takeup-stats>div{background:linear-gradient(145deg,#fff 0%,#f6fbff 100%)!important;border:1px solid #e1ebf3!important;border-left:3px solid #65a9c7!important;box-shadow:0 3px 10px rgba(40,85,110,.045)}
+.takeup-stats>div:nth-child(2){background:linear-gradient(145deg,#fff,#f0fbf8)!important;border-left-color:#36a98a!important}
+.takeup-stats>div:nth-child(3){background:linear-gradient(145deg,#fff,#f6f1ff)!important;border-left-color:#9273ca!important}
+.takeup-stats>div:nth-child(4){background:linear-gradient(145deg,#fff,#fff7e9)!important;border-left-color:#d5a34e!important}
+.takeup-stats>div:nth-child(1) b{color:#32799b!important}.takeup-stats>div:nth-child(2) b{color:#16866c!important}.takeup-stats>div:nth-child(3) b{color:#7958ac!important}.takeup-stats>div:nth-child(4) b{color:#b27a22!important}
+.takeup-visual{background:linear-gradient(90deg,#ffffff99,#e6f5ee99)!important;border-radius:11px;padding:8px 12px!important;border:1px solid #e0ece6!important;height:76px!important}
+.takeup-bars i{background:linear-gradient(180deg,#4a9fc6,#a9d9eb)!important}
+.takeup-bars i:nth-child(3n){background:linear-gradient(180deg,#32b28b,#b7ead7)!important}
+.takeup-bars i:nth-child(4n){background:linear-gradient(180deg,#9b7bd0,#ddd0f3)!important}
+.takeup-actions{display:flex;align-items:center;gap:8px}
+.takeup-preview-btn{border:1px solid #cddfe8;background:linear-gradient(120deg,#e8f3fb,#f1ecff);color:#345d78;border-radius:9px;padding:7px 10px;font:800 9px inherit;cursor:pointer}
+.takeup-preview-btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.takeup-preview{margin:0 0 13px;padding:12px 14px;border-radius:12px;border:1px solid #d9e5f0;background:linear-gradient(115deg,#fff,#f3f7ff 55%,#f2fbf6);box-shadow:0 8px 20px rgba(44,72,108,.08);animation:previewIn .18s ease-out}
+.takeup-preview[hidden]{display:none}
+.takeup-preview-title{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#29485e;font-size:10px;margin-bottom:7px}
+.takeup-preview-title span{font-size:8px;color:#87949e}
+#takeupPreviewList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#takeupPreviewList .preview-event{padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #e7edf2;min-width:0}
+#takeupPreviewList .preview-event b{display:block;font-size:9px;color:#315c70;margin-bottom:3px}
+#takeupPreviewList .preview-event span{display:block;font-size:8px;color:#82909a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#takeupPreviewList p{font-size:9px;color:#809097;margin:4px 0}
+.takeup-preview-foot{display:flex;justify-content:space-between;margin-top:9px}
+.takeup-preview-foot button{border:0;background:transparent;color:#27785f;font-size:9px;font-weight:800;cursor:pointer;padding:4px}
+@keyframes previewIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.ops-panel.routing-panel{background:linear-gradient(145deg,#fff 0%,#f2f8ff 54%,#f1fbf6 100%)!important}
+.ops-panel.approval-panel{background:linear-gradient(145deg,#fff 0%,#f8f4ff 100%)!important}
+.ops-bottom-grid>.ops-panel:nth-child(1){background:linear-gradient(145deg,#fff 0%,#eef8fc 100%)!important}
+.ops-bottom-grid>.ops-panel:nth-child(2){background:linear-gradient(145deg,#fff 0%,#f0faf5 100%)!important}
+.ops-bottom-grid>.ops-panel:nth-child(3){background:linear-gradient(145deg,#fff 0%,#f5f1ff 100%)!important}
+@media(max-width:650px){.takeup-head{align-items:flex-start}.takeup-actions{flex-direction:column;align-items:flex-end}.takeup-preview-foot{flex-wrap:wrap}#takeupPreviewList{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -265,7 +300,8 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
 <div class="ops-metric"><i class="gold">⚡</i><div><small>SUPPRESSED / EXCEPTIONS</small><b id="m-exceptions">0</b><em>Consent & priority rules</em></div></div></div>
 
 <div class="takeup-window" id="takeupWindow">
- <div class="takeup-head"><div><span class="ops-label">CUSTOMER RESPONSE · LOCAL DEMO STREAM</span><h2>Live take-up monitor</h2><small>MyExtras visits and offer activity in this browser</small></div><span class="takeup-live"><i></i> UPDATING</span></div>
+ <div class="takeup-head"><div><span class="ops-label">CUSTOMER RESPONSE · LOCAL DEMO STREAM</span><h2>Live take-up monitor</h2><small>MyExtras visits and offer activity in this browser</small></div><div class="takeup-actions"><button class="takeup-preview-btn" type="button" onclick="toggleTakeupPreview()">▣ Quick preview</button><span class="takeup-live"><i></i> UPDATING</span></div></div>
+<div class="takeup-preview" id="takeupPreview" hidden><div class="takeup-preview-title"><b>Recent customer activity</b><span>Local demo events</span></div><div id="takeupPreviewList"><p>No customer activity yet. Open MyExtras to begin the journey.</p></div><div class="takeup-preview-foot"><button type="button" onclick="go('engagement')">Open full engagement monitor →</button><button type="button" onclick="toggleTakeupPreview()">Close</button></div></div>
  <div class="takeup-body">
   <div class="takeup-stats">
    <div><small>SMS QUEUED</small><b id="takeSms">0</b></div>
@@ -530,6 +566,19 @@ window.addEventListener("storage",e=>{if(e.key==="engage360-myextras-events")ren
 window.addEventListener("focus",()=>{if(document.getElementById("page-engagement")&&!document.getElementById("page-engagement").classList.contains("hidden"))renderEngagement()});
 
 
+
+function toggleTakeupPreview(){
+ const box=document.getElementById("takeupPreview");if(!box)return;
+ const opening=box.hidden;box.hidden=!opening;
+ if(opening)renderTakeupPreview();
+}
+function renderTakeupPreview(){
+ const target=document.getElementById("takeupPreviewList");if(!target)return;
+ let events=[];try{events=JSON.parse(localStorage.getItem("engage360-myextras-events")||"[]");if(!Array.isArray(events))events=[];}catch(e){}
+ if(!events.length){target.innerHTML="<p>No customer activity yet. Open MyExtras to begin the journey.</p>";return;}
+ target.innerHTML=events.slice(0,3).map(e=>{const title=String(e.type||"Customer activity").replace(/[_-]/g," ");const detail=String(e.detail||e.subscriber||"MyExtras interaction");return '<div class="preview-event"><b>'+esc(title)+'</b><span>'+esc(detail)+'</span></div>';}).join("");
+}
+
 function updateTakeupWindow(){
  const el=id=>document.getElementById(id);
  let events=[];try{events=JSON.parse(localStorage.getItem("engage360-myextras-events")||"[]");if(!Array.isArray(events))events=[];}catch(e){}
@@ -540,7 +589,7 @@ function updateTakeupWindow(){
  if(el("takeSelections"))el("takeSelections").textContent=selections;
  if(el("takePurchases"))el("takePurchases").textContent=purchases;
  if(el("takeupLatest"))el("takeupLatest").textContent=events.length?(events[0].detail||events[0].type||"Customer activity received"):"Waiting for customer activity";
- if(el("takeupConversion"))el("takeupConversion").textContent=visits?Math.round(purchases/visits*100)+"% visit-to-purchase · local demo":"No visits recorded yet";
+ if(el("takeupConversion"))el("takeupConversion").textContent=visits?Math.round(purchases/visits*100)+"% visit-to-purchase · local demo":"No visits recorded yet";if(!document.getElementById("takeupPreview")?.hidden)renderTakeupPreview();
 }
 
 function renderAll(){renderDashboard();renderSubscribers();renderEngagement();renderRules();renderProducts();renderSMS();renderReports();renderFeed();renderCampaignManager();}
