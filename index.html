@@ -64,6 +64,7 @@ body{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,sans-serif;ba
   <div class="navlabel">Commercial</div>
   <button data-page="products"><span class="ico">▣</span><span class="navtext">Product eligibility</span></button>
   <button data-page="campaigns"><span class="ico">✉</span><span class="navtext">SMS campaigns</span></button>
+  <button data-page="engagement"><span class="ico">◉</span><span class="navtext">SMS & MyExtras monitor</span></button>
   <button data-page="campaignManager"><span class="ico">⚙</span><span class="navtext">Campaign manager</span></button>
   <button data-page="reports"><span class="ico">▤</span><span class="navtext">Analytics & audit</span></button>
   <div class="navlabel">Administration</div>
@@ -150,6 +151,21 @@ body{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,sans-serif;ba
    </div>
    <div class="panel"><div class="panelhead"><h3>Generated SMS queue</h3><span class="tiny muted" id="queueCount">0 messages</span></div><div class="tablewrap"><table><thead><tr><th>Subscriber</th><th>Segment</th><th>Personalised SMS</th><th>Offer</th><th>Characters</th><th>Status</th></tr></thead><tbody id="smsRows"></tbody></table></div></div>
   </section>
+  <section id="page-engagement" class="page hidden">
+   <div class="pagehead"><div><h1>SMS & MyExtras Engagement Monitor</h1><div class="sub">Track outbound campaign messages and the customer journey from SMS link visit to offer purchase.</div></div><div class="actions"><span class="status green">LOCAL SIMULATION</span><button class="btn" onclick="renderEngagement()">↻ Refresh activity</button></div></div>
+   <div class="notice"><b>Simulation tracking.</b> Outbound events and MyExtras visits are stored in this browser. Cross-device real-time tracking requires a shared backend (for example Firebase); GitHub Pages alone cannot synchronise events from a customer's separate phone.</div>
+   <div class="cards">
+    <div class="card metric"><span class="mi">✉</span><div class="label">SMS generated</div><div class="num" id="eng-sms">0</div><div class="hint">Messages in current queue</div></div>
+    <div class="card metric"><span class="mi">↗</span><div class="label">MyExtras link visits</div><div class="num" id="eng-visits">0</div><div class="hint">Tracked in this browser</div></div>
+    <div class="card metric"><span class="mi">◇</span><div class="label">Offer selections</div><div class="num" id="eng-selects">0</div><div class="hint">Customer intent signals</div></div>
+    <div class="card metric"><span class="mi">✓</span><div class="label">Demo purchases</div><div class="num" id="eng-purchases">0</div><div class="hint">Simulated confirmations</div></div>
+   </div>
+   <div class="cols">
+    <div class="panel"><div class="panelhead"><h3>Outbound SMS activity</h3><span class="status blue">CAMPAIGN OUTBOX</span></div><div class="tablewrap"><table><thead><tr><th>Subscriber</th><th>Segment</th><th>Campaign / offer</th><th>Dispatch status</th></tr></thead><tbody id="eng-outbound"></tbody></table></div></div>
+    <div class="panel"><div class="panelhead"><h3>Customer journey funnel</h3><span class="status green">EVENT TRACKING</span></div><div id="eng-funnel"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" onclick="simulateEngagementEvent('visit')">＋ Simulate link visit</button><button class="btn" onclick="simulateEngagementEvent('select')">＋ Simulate offer selection</button><button class="btn primary" onclick="simulateEngagementEvent('purchase')">＋ Simulate purchase</button></div></div>
+   </div>
+   <div class="panel"><div class="panelhead"><h3>Customer response timeline</h3><span class="tiny muted" id="eng-last-refresh">Waiting for events</span></div><div class="tablewrap"><table><thead><tr><th>Time</th><th>Subscriber</th><th>Campaign</th><th>Customer event</th><th>Details</th></tr></thead><tbody id="eng-events"></tbody></table></div></div>
+  </section>
   <section id="page-campaignManager" class="page hidden">
    <div class="pagehead"><div><h1>Campaign manager</h1><div class="sub">Manage multiple campaigns and control their simulated execution status.</div></div></div>
    <div class="notice"><b>Simulation only.</b> Campaign status controls this local prototype. No live product API or SMS gateway is called.</div>
@@ -187,7 +203,7 @@ let cfg={data:85,voice:85,inactive:30,low:2};
 const $=id=>document.getElementById(id);
 const money=n=>"BND "+Number(n||0).toFixed(2);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=({dashboard:"Overview",feed:"Report feeds",subscribers:"Subscribers",segments:"Segments & rules",products:"Product eligibility",campaigns:"SMS campaigns",reports:"Analytics & audit",settings:"Data & settings",campaignManager:"Campaign manager"})[page];renderAll();}
+function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=({dashboard:"Overview",feed:"Report feeds",subscribers:"Subscribers",segments:"Segments & rules",products:"Product eligibility",campaigns:"SMS campaigns",reports:"Analytics & audit",settings:"Data & settings",engagement:"SMS & MyExtras monitor",campaignManager:"Campaign manager"})[page];renderAll();}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 function classify(s){
  if(Number(s.last_activity_days)>=cfg.inactive)return "Inactive";
@@ -316,7 +332,22 @@ function saveCampaignConfig(){try{localStorage.setItem("telecomCampaignConfig",J
 function saveCampaignStatus(){campaignConfig.c002Status=$("c002Status").value;saveCampaignConfig();renderCampaignManager();activity.unshift({title:"Campaign status updated",desc:"Campaign 002 status set to "+campaignConfig.c002Status.toUpperCase()+" (simulation)."});}
 function saveCampaignSequence(){campaignConfig.c002Sequence=$("c002Sequence").value;saveCampaignConfig();activity.unshift({title:"Campaign reward sequence updated",desc:"Campaign 002 sequence set to "+campaignConfig.c002Sequence+" (simulation)."});}
 function renderCampaignManager(){const status=$("c002Status");if(status)status.value=campaignConfig.c002Status;const seq=$("c002Sequence");if(seq)seq.value=campaignConfig.c002Sequence;const labels={draft:"Draft",open:"Open",paused:"Paused",closed:"Closed"};const colors={draft:"blue",open:"green",paused:"yellow",closed:"red"};const badge=$("c002StatusBadge"),register=$("c002RegisterStatus"),help=$("c002StatusHelp");if(badge){badge.className="status "+colors[campaignConfig.c002Status];badge.textContent=labels[campaignConfig.c002Status];}if(register){register.className="status "+colors[campaignConfig.c002Status];register.textContent=labels[campaignConfig.c002Status];}if(help)help.textContent=({draft:"Draft: configure this campaign, but do not execute it.",open:"Open: this campaign is available for simulated automated execution.",paused:"Paused: temporarily prevent new simulated campaign execution.",closed:"Closed: campaign has ended and should not be executed."})[campaignConfig.c002Status];}
-function renderAll(){renderDashboard();renderSubscribers();renderRules();renderProducts();renderSMS();renderReports();renderFeed();renderCampaignManager();}
+function engagementEvents(){try{return JSON.parse(localStorage.getItem("engage360-myextras-events")||"[]")}catch(e){return[]}}
+function saveEngagementEvent(type,subscriber,detail){const events=engagementEvents();events.unshift({id:"EVT-"+Date.now(),time:new Date().toLocaleString(),subscriber_id:subscriber||"SUB1001",campaign:"WCNA · Campaign 002",type,detail:detail||"",source:"MyExtras demo"});localStorage.setItem("engage360-myextras-events",JSON.stringify(events.slice(0,200)));renderEngagement();}
+function simulateEngagementEvent(type){const q=smsQueue[0];if(!q){alert("Generate the SMS queue first by running a report feed.");return;}const labels={visit:"MyExtras link opened",select:"6GB / BND 10 offer selected",purchase:"Demo purchase confirmed"};saveEngagementEvent(type,q.subscriber_id,labels[type]);}
+function renderEngagement(){
+ const events=engagementEvents(),visits=events.filter(x=>x.type==="visit").length,selects=events.filter(x=>x.type==="select").length,purchases=events.filter(x=>x.type==="purchase").length;
+ $("eng-sms").textContent=smsQueue.length;$("eng-visits").textContent=visits;$("eng-selects").textContent=selects;$("eng-purchases").textContent=purchases;
+ $("eng-outbound").innerHTML=smsQueue.map(q=>'<tr><td><b>'+esc(q.subscriber_id)+'</b></td><td>'+esc(q.segment)+'</td><td>WCNA · '+esc(q.offer_name)+'</td><td><span class="status '+(q.status==="Simulated sent"?"green":"yellow")+'">'+esc(q.status)+'</span></td></tr>').join("")||'<tr><td colspan="4" class="empty">No messages yet. Run a report feed.</td></tr>';
+ const max=Math.max(1,smsQueue.length),rows=[["SMS generated",smsQueue.length],["Link visits",visits],["Offer selections",selects],["Purchases",purchases]];
+ $("eng-funnel").innerHTML=rows.map((r,i)=>'<div style="margin:13px 0"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px"><b>'+r[0]+'</b><strong>'+r[1]+'</strong></div><div style="height:9px;background:#edf2ef;border-radius:20px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,r[1]/max*100)+'%;background:linear-gradient(90deg,#126c55,#52b993);border-radius:20px"></div></div></div>').join("");
+ $("eng-events").innerHTML=events.map(e=>'<tr><td>'+esc(e.time)+'</td><td><b>'+esc(e.subscriber_id)+'</b></td><td>'+esc(e.campaign)+'</td><td><span class="status '+(e.type==="purchase"?"green":e.type==="visit"?"blue":"yellow")+'">'+esc(e.type)+'</span></td><td>'+esc(e.detail)+'</td></tr>').join("")||'<tr><td colspan="5" class="empty">No customer responses yet. Open a MyExtras link or use the test event controls.</td></tr>';
+ $("eng-last-refresh").textContent="Updated "+new Date().toLocaleTimeString();
+}
+window.addEventListener("storage",e=>{if(e.key==="engage360-myextras-events")renderEngagement()});
+window.addEventListener("focus",()=>{if(document.getElementById("page-engagement")&&!document.getElementById("page-engagement").classList.contains("hidden"))renderEngagement()});
+
+function renderAll(){renderDashboard();renderSubscribers();renderEngagement();renderRules();renderProducts();renderSMS();renderReports();renderFeed();renderCampaignManager();}
 function csvParse(text){let lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);return lines.map(line=>{let out=[],cur="",q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){cur+='"';i++;}else if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur="";}else cur+=c;}out.push(cur);return out;});}
 function importSubscribers(){let f=$("subFile").files[0];if(!f)return alert("Choose a subscriber CSV file first.");let r=new FileReader();r.onload=()=>{let rows=csvParse(r.result),h=rows.shift().map(x=>x.trim());let required=["subscriber_id","segment","plan","account_status","balance_bnd","last_activity_days","data_allowance_gb","data_used_gb","voice_allowance_min","voice_used_min","addon_purchases_90d","marketing_opt_in"];let missing=required.filter(x=>!h.includes(x));if(missing.length)return alert("Missing columns: "+missing.join(", "));subs=rows.filter(x=>x.length>1).map(row=>Object.fromEntries(h.map((k,i)=>[k,row[i]??""])));smsQueue=[];audit=[];activity.unshift({title:"Subscriber report imported",desc:subs.length+" records imported from CSV."});renderAll();alert(subs.length+" subscriber records imported. Run the feed to evaluate them.");};r.readAsText(f);}
 function importAddons(){let f=$("addonFile").files[0];if(!f)return alert("Choose an add-on catalogue CSV first.");let r=new FileReader();r.onload=()=>{let rows=csvParse(r.result),h=rows.shift().map(x=>x.trim());addons=rows.filter(x=>x.length>1).map(row=>Object.fromEntries(h.map((k,i)=>[k,row[i]??""])));renderProducts();alert(addons.length+" add-ons imported.");};r.readAsText(f);}
