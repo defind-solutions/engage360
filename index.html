@@ -167,6 +167,45 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
 @media(max-width:850px){.app{grid-template-columns:76px minmax(0,1fr)!important}.sidebar{padding:16px 8px!important}.ops-bottom-grid{grid-template-columns:1fr!important}.content{padding:20px 16px!important}}
 @media(max-width:650px){.app{display:block!important}.sidebar{background:#fff!important}.content{padding:17px 12px!important}.ops-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ops-head{display:block!important}.ops-head-actions{margin-top:12px}.approval-item{gap:9px!important}.ops-bottom-grid{grid-template-columns:1fr!important}}
 
+
+/* Balanced light command-centre: richer visuals without the dark theme */
+.ops-main-grid{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(285px,.85fr)!important;gap:14px!important;margin-bottom:14px!important}
+.routing-panel{display:block!important;min-height:330px;background:linear-gradient(145deg,#ffffff 0%,#fbfefd 100%)!important;position:relative;overflow:hidden}
+.routing-panel:after{content:"";position:absolute;right:-90px;top:-120px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,#dff5eb 0%,#eff9f4 42%,transparent 72%);pointer-events:none}
+.routing-panel>*{position:relative;z-index:1}
+.routing-svg{max-height:205px!important}
+.route-legend{color:#60776e!important}
+.approval-panel{background:linear-gradient(145deg,#fff 0%,#fbfcff 100%)!important}
+.ops-bottom-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.ops-bottom-grid>.ops-panel:first-child{display:block!important}
+.ops-bottom-grid>.ops-panel{min-width:0;background:#fff!important}
+.agent-row{display:flex!important;align-items:center!important;gap:10px!important;padding:12px 0!important;border-bottom:1px solid #edf1ef!important}
+.agent-row:last-child{border-bottom:0!important}
+.agent-row>div{min-width:0;flex:1}
+.agent-row b{font-size:11px!important;color:#304840!important}
+.agent-row small{display:block;font-size:9px!important;color:#87948e!important}
+.agent-row>span{font-size:8px!important;color:#168060!important;white-space:nowrap}
+.agent-row>i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;flex:none}
+.ops-panel{border:1px solid #e2ebe6!important;box-shadow:0 8px 24px rgba(24,55,45,.05)!important}
+.ops-panel-head{margin-bottom:13px!important}
+.ops-panel-head h2{font-size:14px!important}
+.ops-label{font-size:8px!important;color:#168064!important}
+.route-footer{border-top:1px solid #edf2ef!important;padding-top:11px!important}
+.pulse-panel{background:linear-gradient(155deg,#fff 0%,#f8fcfa 100%)!important}
+.pulse-number{font-size:34px!important;color:#14785e!important}
+.pulse-panel svg{margin-top:8px!important}
+.command-kpi{background:linear-gradient(150deg,#fff 0%,#fbfdfc 100%)!important;border-color:#e3ece7!important}
+.command-kpi:nth-child(2) .kpi-top i{background:#f0eafd!important;color:#7955a8!important}
+.command-kpi:nth-child(3) .kpi-top i{background:#e9f4fc!important;color:#3e83ae!important}
+.command-kpi:nth-child(4) .kpi-top i{background:#fff4e4!important;color:#b17a25!important}
+.ops-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important}
+.ops-head h1{font-size:27px!important}
+.ops-head p{max-width:650px!important}
+.ops-head-actions{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
+.ops-disclaimer{margin-top:12px!important;padding-top:10px!important;border-top:1px solid #e8efeb!important}
+@media(max-width:1100px){.ops-main-grid{grid-template-columns:1fr!important}.ops-bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ops-bottom-grid>.pulse-panel{grid-column:1/-1}}
+@media(max-width:700px){.ops-head{display:block!important}.ops-head-actions{margin-top:12px}.ops-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ops-bottom-grid{grid-template-columns:1fr!important}.ops-bottom-grid>.pulse-panel{grid-column:auto}.routing-panel{min-height:0}.routing-svg{max-height:150px!important}.route-labels{font-size:7px!important}.workflow-track{overflow:auto}}
+
 </style>
 </head>
 <body>
