@@ -206,6 +206,30 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
 @media(max-width:1100px){.ops-main-grid{grid-template-columns:1fr!important}.ops-bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ops-bottom-grid>.pulse-panel{grid-column:1/-1}}
 @media(max-width:700px){.ops-head{display:block!important}.ops-head-actions{margin-top:12px}.ops-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ops-bottom-grid{grid-template-columns:1fr!important}.ops-bottom-grid>.pulse-panel{grid-column:auto}.routing-panel{min-height:0}.routing-svg{max-height:150px!important}.route-labels{font-size:7px!important}.workflow-track{overflow:auto}}
 
+
+/* Compact animated take-up window */
+.takeup-window{background:linear-gradient(105deg,#fff 0%,#f8fcfa 58%,#f0faf5 100%);border:1px solid #dcebe3;border-radius:15px;padding:15px 18px;margin:0 0 14px;box-shadow:0 7px 22px rgba(24,55,45,.045);overflow:hidden}
+.takeup-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.takeup-head h2{font-size:14px;color:#203b34;margin:4px 0 2px}.takeup-head small{font-size:9px;color:#84938c}
+.takeup-live{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:30px;background:#e8f6ef;color:#14785e;font-size:8px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
+.takeup-live i{width:6px;height:6px;border-radius:50%;background:#26a879;box-shadow:0 0 0 0 #26a87966;animation:takePulse 1.7s infinite}
+.takeup-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr);gap:20px;align-items:center}
+.takeup-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.takeup-stats>div{padding:9px 11px;border-left:2px solid #dcefe5;background:#ffffffb8;border-radius:0 8px 8px 0}
+.takeup-stats small{display:block;color:#819089;font-size:7px;font-weight:900;letter-spacing:.65px}
+.takeup-stats b{display:block;color:#1d5140;font-size:22px;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.takeup-visual{min-width:0;position:relative;height:62px;border-left:1px solid #e5eee9;padding-left:15px;display:flex;flex-direction:column;justify-content:center}
+.takeup-bars{height:28px;display:flex;align-items:end;gap:4px;overflow:hidden}
+.takeup-bars i{display:block;flex:1;min-width:3px;height:var(--h,30%);border-radius:4px 4px 1px 1px;background:linear-gradient(180deg,#58c59a,#c4ead7);opacity:.85;animation:takeBars 1.8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.takeup-bars i:nth-child(3n){background:linear-gradient(180deg,#75b8d4,#d4eaf3)}
+.takeup-note{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:8px;color:#82918a}
+.takeup-note b{color:#416a59;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.takeup-note span{white-space:nowrap}
+@keyframes takePulse{0%{box-shadow:0 0 0 0 #26a87955}70%{box-shadow:0 0 0 6px #26a87900}100%{box-shadow:0 0 0 0 #26a87900}}
+@keyframes takeBars{from{transform:scaleY(.55);transform-origin:bottom;opacity:.55}to{transform:scaleY(1);transform-origin:bottom;opacity:1}}
+@media(max-width:850px){.takeup-body{grid-template-columns:1fr}.takeup-visual{border-left:0;border-top:1px solid #e5eee9;padding:8px 0 0;height:54px}}
+@media(max-width:560px){.takeup-window{padding:13px}.takeup-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.takeup-note{font-size:7px}}
+
 </style>
 </head>
 <body>
@@ -239,6 +263,19 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
 <div class="ops-metric"><i class="violet">⌁</i><div><small>SMS GENERATED</small><b id="m-sms">0</b><em>Consent-eligible audience</em></div></div>
 <div class="ops-metric"><i class="mint">◇</i><div><small>OFFER MATCHES</small><b id="m-offers">0</b><em>Eligibility engine</em></div></div>
 <div class="ops-metric"><i class="gold">⚡</i><div><small>SUPPRESSED / EXCEPTIONS</small><b id="m-exceptions">0</b><em>Consent & priority rules</em></div></div></div>
+
+<div class="takeup-window" id="takeupWindow">
+ <div class="takeup-head"><div><span class="ops-label">CUSTOMER RESPONSE · LOCAL DEMO STREAM</span><h2>Live take-up monitor</h2><small>MyExtras visits and offer activity in this browser</small></div><span class="takeup-live"><i></i> UPDATING</span></div>
+ <div class="takeup-body">
+  <div class="takeup-stats">
+   <div><small>SMS QUEUED</small><b id="takeSms">0</b></div>
+   <div><small>LINK VISITS</small><b id="takeVisits">0</b></div>
+   <div><small>OFFER SELECTIONS</small><b id="takeSelections">0</b></div>
+   <div><small>DEMO PURCHASES</small><b id="takePurchases">0</b></div>
+  </div>
+  <div class="takeup-visual"><div class="takeup-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="takeup-note"><b id="takeupLatest">Waiting for customer activity</b><span id="takeupConversion">No purchases recorded yet</span></div></div>
+ </div>
+</div>
 <div class="ops-main-grid"><div class="ops-panel routing-panel"><div class="ops-panel-head"><div><span class="ops-label">INTELLIGENCE FLOW · LIVE SIMULATION</span><h2>Campaign routing map</h2><p>Subscriber data moving through decision and engagement stages</p></div><span class="ops-live"><i></i> LIVE VIEW</span></div>
 <div class="route-labels"><span>INTAKE</span><span>CLASSIFY</span><span>REVIEW</span><span>FALLBACK</span><span>DELIVER</span></div>
 <svg class="routing-svg" viewBox="0 0 760 250" role="img" aria-label="Subscriber routing flow visualization"><defs><linearGradient id="ra"><stop stop-color="#a477ff"/><stop offset="1" stop-color="#498cff"/></linearGradient><linearGradient id="rb"><stop stop-color="#399dff"/><stop offset="1" stop-color="#24dbc0"/></linearGradient><linearGradient id="rc"><stop stop-color="#27d9c0"/><stop offset="1" stop-color="#9a78ff"/></linearGradient><filter id="rg"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g opacity=".13" stroke="#8db5cb"><path d="M0 35H760M0 80H760M0 125H760M0 170H760M0 215H760M76 0V250M228 0V250M380 0V250M532 0V250M684 0V250"/></g>
@@ -492,6 +529,20 @@ function renderEngagement(){
 window.addEventListener("storage",e=>{if(e.key==="engage360-myextras-events")renderEngagement()});
 window.addEventListener("focus",()=>{if(document.getElementById("page-engagement")&&!document.getElementById("page-engagement").classList.contains("hidden"))renderEngagement()});
 
+
+function updateTakeupWindow(){
+ const el=id=>document.getElementById(id);
+ let events=[];try{events=JSON.parse(localStorage.getItem("engage360-myextras-events")||"[]");if(!Array.isArray(events))events=[];}catch(e){}
+ const count=type=>events.filter(e=>String(e.type||"").toLowerCase().includes(type)).length;
+ const visits=count("visit"),views=count("view"),selections=count("select"),purchases=count("purchase");
+ if(el("takeSms"))el("takeSms").textContent=smsQueue.length;
+ if(el("takeVisits"))el("takeVisits").textContent=visits;
+ if(el("takeSelections"))el("takeSelections").textContent=selections;
+ if(el("takePurchases"))el("takePurchases").textContent=purchases;
+ if(el("takeupLatest"))el("takeupLatest").textContent=events.length?(events[0].detail||events[0].type||"Customer activity received"):"Waiting for customer activity";
+ if(el("takeupConversion"))el("takeupConversion").textContent=visits?Math.round(purchases/visits*100)+"% visit-to-purchase · local demo":"No visits recorded yet";
+}
+
 function renderAll(){renderDashboard();renderSubscribers();renderEngagement();renderRules();renderProducts();renderSMS();renderReports();renderFeed();renderCampaignManager();}
 function csvParse(text){let lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);return lines.map(line=>{let out=[],cur="",q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){cur+='"';i++;}else if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur="";}else cur+=c;}out.push(cur);return out;});}
 function importSubscribers(){let f=$("subFile").files[0];if(!f)return alert("Choose a subscriber CSV file first.");let r=new FileReader();r.onload=()=>{let rows=csvParse(r.result),h=rows.shift().map(x=>x.trim());let required=["subscriber_id","segment","plan","account_status","balance_bnd","last_activity_days","data_allowance_gb","data_used_gb","voice_allowance_min","voice_used_min","addon_purchases_90d","marketing_opt_in"];let missing=required.filter(x=>!h.includes(x));if(missing.length)return alert("Missing columns: "+missing.join(", "));subs=rows.filter(x=>x.length>1).map(row=>Object.fromEntries(h.map((k,i)=>[k,row[i]??""])));smsQueue=[];audit=[];activity.unshift({title:"Subscriber report imported",desc:subs.length+" records imported from CSV."});renderAll();alert(subs.length+" subscriber records imported. Run the feed to evaluate them.");};r.readAsText(f);}
@@ -502,6 +553,6 @@ function exportAudit(){downloadCSV("automation_audit.csv",[["time","subscriber_i
 function exportEligibility(){downloadCSV("product_eligibility.csv",[["segment","addon_id","current_setting","notes"],...eligibility.map(e=>[e.segment,e.addon_id,e.current_setting,e.notes])]);}
 function downloadJSON(){let blob=new Blob([JSON.stringify({subs,addons,eligibility,cfg,smsQueue,audit,feedHistory},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="telecom-simulator-export.json";a.click();URL.revokeObjectURL(a.href);}
 function resetDemo(){if(!confirm("Reset all demo data, rules and generated activity?"))return;subs=structuredClone(initialSubs);addons=structuredClone(initialAddons);eligibility=structuredClone(initialEligibility);smsQueue=[];audit=[];activity=[];feedHistory=[];runNo=0;sent=0;cfg={data:85,voice:85,inactive:30,low:2};$("m-sms").textContent="0";$("m-offers").textContent="0";$("m-exceptions").textContent="0";renderAll();}
-renderAll();
+renderAll();updateTakeupWindow();setInterval(updateTakeupWindow,2500);window.addEventListener("storage",updateTakeupWindow);
 </script>
 </body></html>
