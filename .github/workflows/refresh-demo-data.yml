@@ -1,7 +1,7 @@
 name: Refresh ENGAGE360 demo data
 on:
   schedule:
-    - cron: "15 0 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,12 +16,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Generate daily fictional subscriber and campaign activity
+      - name: Generate hourly fictional prepaid subscriber and campaign activity
         run: node scripts/refresh-demo-data.mjs
       - name: Commit refreshed dataset
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/demo-data.json
-          git diff --cached --quiet || git commit -m "Refresh daily ENGAGE360 demo journey data"
+          git diff --cached --quiet || git commit -m "Refresh hourly ENGAGE360 demo journey data"
           git push
