@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ENGAGE360 | Customer Intelligence & Campaign Automation</title>
+<title>ENGAGE360 | Campaign Intelligence</title>
 <style>
 :root{--bg:#f4f7f6;--panel:#fff;--ink:#172a25;--muted:#71817b;--line:#e4ebe7;--green:#176b50;--green2:#e7f4ee;--amber:#a96b12;--amberbg:#fff4df;--red:#b54747;--redbg:#fff0ef;--blue:#356c9d;--bluebg:#edf5fc;--shadow:0 8px 28px rgba(26,57,44,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -317,6 +317,53 @@ button.btn,.btn{border-color:#2a4b57}
 .command-foot kbd{margin:0 2px}
 @media(max-width:760px){.app{grid-template-columns:58px minmax(0,1fr)}.sidebar{padding:13px 5px}.logo{width:38px;height:38px}.nav button{width:42px;height:42px}.topbar{padding:0 12px}.global-command{min-width:0;width:38px;height:36px;justify-content:center;padding:0}.global-command>span:nth-child(2),.global-command kbd{display:none}.topright{gap:6px}.topright .pill{font-size:8px;padding:5px 7px}.content{padding:18px 12px 32px}.command-palette{padding-top:7vh}.command-foot{display:none}}
 
+
+/* Campaign signal map: simplified, colour-led operational visual */
+.ops-metrics{display:none!important}
+.signal-console{position:relative;overflow:hidden;margin:0 0 14px;padding:17px 20px 12px;border-radius:18px;color:#effaff;background:radial-gradient(ellipse at 18% 110%,#174f5d 0%,transparent 42%),radial-gradient(ellipse at 88% 0%,#382d68 0%,transparent 40%),linear-gradient(115deg,#081d2a,#102b3a 58%,#171d38);border:1px solid #315466;box-shadow:0 18px 42px #071b2a30}
+.signal-console:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(#9ed7e51a 1px,transparent 1px),linear-gradient(90deg,#9ed7e51a 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,#000,transparent 92%)}
+.signal-console-top,.signal-map,.signal-footer{position:relative;z-index:1}
+.signal-console-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.signal-eyebrow{font-size:8px;font-weight:900;letter-spacing:1.8px;color:#70e4d0}
+.signal-console-top h2{margin:4px 0 0;font-size:15px;letter-spacing:-.3px;color:#f4fbff}
+.signal-legend{display:flex;gap:13px;flex-wrap:wrap;color:#a9c0ce;font-size:8px}
+.signal-legend span{display:flex;align-items:center;gap:5px}.signal-legend i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.lg-cyan{background:#4bd7ef;box-shadow:0 0 9px #4bd7ef}.lg-violet{background:#ad91ff;box-shadow:0 0 9px #ad91ff}.lg-lime{background:#b9f46b;box-shadow:0 0 9px #b9f46b}
+.signal-map{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:22px;min-height:190px;padding:6px 8px 2px}
+.signal-orbit{height:174px;width:174px;position:relative;display:grid;place-items:center;margin:auto}
+.orbit{position:absolute;border:1px solid #68c8d44a;border-radius:50%;inset:9px;animation:orbitSpin 18s linear infinite}
+.orbit-a{inset:8px;border-color:#4bd7ef80}.orbit-b{inset:25px;border-style:dashed;border-color:#a78bfa70;animation-duration:24s;animation-direction:reverse}.orbit-c{inset:43px;border-color:#b9f46b55;animation-duration:14s}
+.orbit-core{width:82px;height:82px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#1a5360,#24365e);border:1px solid #78d9dc80;box-shadow:0 0 34px #3ed4cf38,inset 0 0 22px #6be3d31c;transform:rotate(-8deg)}
+.orbit-core span{font-size:7px;letter-spacing:1.8px;color:#9cefe1}.orbit-core b{font-size:23px;line-height:1.05;color:#fff}.orbit-core small{font-size:6px;letter-spacing:1px;color:#a8c4d4}
+.orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;box-shadow:0 0 12px currentColor}.dot-a{top:19px;right:34px;background:#4bd7ef;color:#4bd7ef}.dot-b{bottom:25px;right:21px;background:#b9f46b;color:#b9f46b}.dot-c{left:22px;bottom:42px;background:#ad91ff;color:#ad91ff}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.signal-flow{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:0}
+.flow-node{position:relative;min-height:91px;padding:11px 10px;border-radius:13px;background:linear-gradient(145deg,#163748d9,#102638e8);border:1px solid #47708380;display:flex;align-items:flex-start;gap:8px;box-shadow:inset 0 1px #ffffff0b}
+.flow-icon{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;font-size:15px;flex:none}
+.node-a .flow-icon{color:#58def0;background:#124b5a}.node-b .flow-icon{color:#c1a6ff;background:#3c3064}.node-c .flow-icon{color:#ffc17a;background:#5a3c2b}.node-d .flow-icon{color:#c5f57a;background:#355331}
+.flow-node small{display:block;color:#91b3c0;font-size:6px;font-weight:900;letter-spacing:.8px;margin:1px 0 5px}.flow-node b{display:block;color:#f3fbff;font-size:9px;line-height:1.2}.flow-node em{display:block;font-size:19px;font-weight:800;font-style:normal;line-height:1.2;color:#fff;margin-top:4px;font-variant-numeric:tabular-nums}
+.flow-pulse{position:absolute;right:9px;top:9px;width:5px;height:5px;border-radius:50%;background:#7ff2d3;box-shadow:0 0 9px #7ff2d3;animation:signalPulse 1.8s infinite}
+@keyframes signalPulse{50%{opacity:.25;transform:scale(.7)}}
+.flow-link{height:2px;background:linear-gradient(90deg,#4bd7ef,#a88cff,#b9f46b);position:relative;opacity:.8}
+.flow-link i{position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:#d4faff;box-shadow:0 0 9px #7ce9ff;animation:flowTravel 1.8s linear infinite}
+.flow-link i:nth-child(2){animation-delay:.6s}.flow-link i:nth-child(3){animation-delay:1.2s}
+@keyframes flowTravel{from{left:0;opacity:0}20%{opacity:1}to{left:100%;opacity:0}}
+.signal-footer{display:flex;align-items:center;gap:12px;border-top:1px solid #7ba7b533;padding-top:9px;color:#8db5c2;font-size:7px;letter-spacing:.8px;font-weight:800}
+.signal-footer>span{white-space:nowrap}.signal-footer>span i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#b9f46b;box-shadow:0 0 8px #b9f46b;margin-right:5px}
+.signal-footer>b{margin-left:auto;color:#c3f58b;font-size:7px;white-space:nowrap}
+.signal-spectrum{height:13px;display:flex;align-items:center;gap:3px;flex:1;max-width:280px}.signal-spectrum i{height:var(--h,50%);flex:1;border-radius:3px;background:linear-gradient(180deg,#b4f46b,#4bd7ef);opacity:.75;animation:spectrumPulse 1.1s ease-in-out infinite alternate}.signal-spectrum i:nth-child(3n){--h:90%;animation-delay:.3s}.signal-spectrum i:nth-child(3n+1){--h:35%;animation-delay:.6s}.signal-spectrum i:nth-child(3n+2){--h:65%;animation-delay:.9s}
+@keyframes spectrumPulse{to{transform:scaleY(.45);opacity:.4}}
+.takeup-window{background:linear-gradient(120deg,#102b38,#172b43 65%,#252343)!important;border:1px solid #385a69!important;box-shadow:0 14px 35px #071b2a20!important}
+.takeup-head h2{color:#effaff!important}.takeup-head small{color:#9bb6c2!important}
+.takeup-stats>div{background:#ffffff0a!important;border-left-color:#4bd7ef!important}.takeup-stats small{color:#9bb6c2!important}.takeup-stats b{color:#e8fbff!important}
+.takeup-visual{background:linear-gradient(100deg,#174d57,#273454)!important;border:1px solid #5c8790!important}.takeup-note b,.takeup-note span{color:#e6fbff!important}
+.demo-stream .panel{background:linear-gradient(145deg,#112d3a,#182a42)!important;border:1px solid #34576a!important;color:#effaff}
+.demo-stream-head h2{color:#effaff}.demo-stream-meta{color:#9bb6c2}.demo-event{background:#ffffff09;border-color:#ffffff17}.demo-event b{color:#e9f8ff}.demo-event small,.demo-event time{color:#94b1bf}
+.demo-email{background:linear-gradient(145deg,#272448,#182f48)!important}.demo-email-preview{background:#f5f7ff;border-color:#b9b4e8}
+@media(max-width:1050px){.signal-map{grid-template-columns:140px minmax(0,1fr);gap:10px}.signal-orbit{width:136px;height:136px}.flow-node{padding:9px 7px;gap:6px}.flow-icon{width:24px;height:24px}.flow-node b{font-size:8px}}
+@media(max-width:760px){.signal-console{padding:14px}.signal-console-top{align-items:flex-start;flex-direction:column}.signal-map{grid-template-columns:1fr;gap:8px;padding:8px 0}.signal-orbit{height:125px;width:125px}.orbit-core{width:65px;height:65px}.signal-flow{grid-template-columns:1fr 12px 1fr;row-gap:7px}.signal-flow .flow-link:nth-of-type(2){display:none}.flow-node{min-height:76px}.signal-footer{gap:7px}.signal-spectrum{max-width:none}.takeup-body{grid-template-columns:1fr}.demo-stream{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.orbit,.orbit-dot,.flow-link i,.flow-pulse,.signal-spectrum i{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -356,7 +403,23 @@ button.btn,.btn{border-color:#2a4b57}
  </div><div class="command-foot"><span>Navigate instantly without leaving your current workflow</span><span><kbd>↑</kbd><kbd>↓</kbd> select · <kbd>↵</kbd> open</span></div></div></div>
  <div class="content">
   <section id="page-dashboard" class="page">
-<div class="ops-head"><div><div class="ops-kicker"><i></i> ENGAGE360 INTELLIGENCE SYSTEM <span>SIMULATION NODE 01</span></div><h1>AI Engagement Command Centre</h1><p>Monitor subscriber signals, campaign routing, offer intelligence and MyExtras customer activity.</p></div><div class="ops-head-actions"><span class="ops-live"><i></i> SYSTEM ONLINE · DEMO</span><button class="btn primary" onclick="runFeed()">▶ Run workflow</button></div></div>
+<div class="ops-head"><div><div class="ops-kicker"><i></i> ENGAGE360 <span>PREPAID CAMPAIGN SYSTEM</span></div><h1>Campaign control</h1><p>See audience signals, offer matching and customer response in one live view.</p></div><div class="ops-head-actions"><span class="ops-live"><i></i> SIMULATION ONLINE</span><button class="btn primary" onclick="runFeed()">▶ Run workflow</button></div></div>
+<section class="signal-console" aria-label="Campaign signal flow">
+ <div class="signal-console-top"><div><span class="signal-eyebrow">LIVE SYSTEM MAP</span><h2>From subscriber signal to customer action</h2></div><div class="signal-legend"><span><i class="lg-cyan"></i> Audience</span><span><i class="lg-violet"></i> Intelligence</span><span><i class="lg-lime"></i> Engagement</span></div></div>
+ <div class="signal-map">
+  <div class="signal-orbit" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orbit-core"><span>ENGAGE</span><b>360°</b><small>LIVE SIGNAL</small></div><i class="orbit-dot dot-a"></i><i class="orbit-dot dot-b"></i><i class="orbit-dot dot-c"></i></div>
+  <div class="signal-flow">
+   <div class="flow-node node-a"><span class="flow-icon">◉</span><div><small>01 · AUDIENCE</small><b>Prepaid signals</b><em id="m-subs">100</em></div><span class="flow-pulse"></span></div>
+   <div class="flow-link"><i></i><i></i><i></i></div>
+   <div class="flow-node node-b"><span class="flow-icon">⌘</span><div><small>02 · DECISION</small><b>Offer matching</b><em id="m-offers">0</em></div><span class="flow-pulse"></span></div>
+   <div class="flow-link"><i></i><i></i><i></i></div>
+   <div class="flow-node node-c"><span class="flow-icon">↗</span><div><small>03 · DELIVERY</small><b>Campaigns</b><em id="m-sms">0</em></div><span class="flow-pulse"></span></div>
+   <div class="flow-link"><i></i><i></i><i></i></div>
+   <div class="flow-node node-d"><span class="flow-icon">◎</span><div><small>04 · RESPONSE</small><b>MyExtras actions</b><em id="m-exceptions">0</em></div><span class="flow-pulse"></span></div>
+  </div>
+ </div>
+ <div class="signal-footer"><span><i></i> STREAM ACTIVE · DEMO DATA</span><div class="signal-spectrum"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>PREPAID ONLY</b></div>
+</section>
 <div class="ops-metrics">
 <div class="ops-metric"><i class="cyan">♙</i><div><small>SUBSCRIBERS PROCESSED</small><b id="m-subs">12</b><em>Latest report batch</em></div></div>
 <div class="ops-metric"><i class="violet">⌁</i><div><small>EMAIL CAMPAIGNS</small><b id="m-sms">0</b><em>Consent-eligible audience</em></div></div>
@@ -364,7 +427,7 @@ button.btn,.btn{border-color:#2a4b57}
 <div class="ops-metric"><i class="gold">⚡</i><div><small>SUPPRESSED / EXCEPTIONS</small><b id="m-exceptions">0</b><em>Consent & priority rules</em></div></div></div>
 
 <div class="takeup-window" id="takeupWindow">
- <div class="takeup-head"><div><span class="ops-label">CUSTOMER RESPONSE · LOCAL DEMO STREAM</span><h2>Live take-up monitor</h2><small>MyExtras visits and offer activity in this browser</small></div><div class="takeup-actions"><button class="takeup-preview-btn" type="button" onclick="toggleTakeupPreview()">▣ Quick preview</button><span class="takeup-live"><i></i> UPDATING</span></div></div>
+ <div class="takeup-head"><div><span class="ops-label">CUSTOMER RESPONSE · LOCAL DEMO STREAM</span><h2>Customer response</h2><small>MyExtras visits and offer activity in this browser</small></div><div class="takeup-actions"><button class="takeup-preview-btn" type="button" onclick="toggleTakeupPreview()">▣ Quick preview</button><span class="takeup-live"><i></i> UPDATING</span></div></div>
 <div class="takeup-preview" id="takeupPreview" hidden><div class="takeup-preview-title"><b>Recent customer activity</b><span>Local demo events</span></div><div id="takeupPreviewList"><p>No customer activity yet. Open MyExtras to begin the journey.</p></div><div class="takeup-preview-foot"><button type="button" onclick="go('engagement')">Open full engagement monitor →</button><button type="button" onclick="toggleTakeupPreview()">Close</button></div></div>
  <div class="takeup-body">
   <div class="takeup-stats">
@@ -377,10 +440,10 @@ button.btn,.btn{border-color:#2a4b57}
  </div>
 </div>
 <div class="demo-stream" id="demoStreamPanel">
- <div class="panel"><div class="demo-stream-head"><div><span class="ops-label">SIMULATED CUSTOMER ACTIVITY</span><h2>Live journey feed</h2><div class="demo-stream-meta"><span class="demo-live-dot"></span><span id="demoFeedStatus">Connecting to daily demo dataset…</span></div></div><span class="status green">DEMO LIVE</span></div>
+ <div class="panel"><div class="demo-stream-head"><div><span class="ops-label">SIMULATED CUSTOMER ACTIVITY</span><h2>Journey activity</h2><div class="demo-stream-meta"><span class="demo-live-dot"></span><span id="demoFeedStatus">Connecting to daily demo dataset…</span></div></div><span class="status green">DEMO LIVE</span></div>
  <div class="demo-stats"><div><b id="demoTargetCount">—</b><small>DAILY TARGETS</small></div><div><b id="demoOpenCount">—</b><small>EMAIL OPENS</small></div><div><b id="demoClickCount">—</b><small>LINK CLICKS</small></div><div><b id="demoPurchaseCount">—</b><small>DEMO PURCHASES</small></div></div>
  <div class="demo-event-list" id="demoEventList" style="margin-top:12px"><div class="empty">Loading simulated events…</div></div></div>
- <div class="panel demo-email"><div class="demo-stream-head"><div><span class="ops-label">CAMPAIGN DELIVERY · EMAIL</span><h2>WCNA campaign preview</h2><div class="demo-stream-meta">Email replaces SMS for this test journey.</div></div><span class="status blue">SIMULATED</span></div>
+ <div class="panel demo-email"><div class="demo-stream-head"><div><span class="ops-label">CAMPAIGN DELIVERY · EMAIL</span><h2>Message preview</h2><div class="demo-stream-meta">Email replaces SMS for this test journey.</div></div><span class="status blue">SIMULATED</span></div>
  <div class="demo-email-preview"><b>Subject: A data boost picked for you</b><p>Hello! Enjoy a personalised Easi data offer. Open MyExtras to view your eligible add-on and complete the demo purchase.</p><span class="tag">WCNA · Campaign 002</span><span class="tag">Personalised link</span></div>
  <div class="demo-email-actions"><button class="btn primary" onclick="openDemoMyExtras()">Open customer MyExtras ↗</button><button class="btn" onclick="refreshDemoJourney()">Refresh activity</button></div><p class="tiny muted" style="margin:10px 0 0">No email is sent. The campaign inbox and customer events are simulated; MyExtras interactions in this browser are recorded locally.</p></div>
 </div>
