@@ -700,7 +700,7 @@ async function refreshDemoJourney(){
   const response=await fetch("./data/demo-data.json?refresh="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("Dataset not available");
   demoDataset=await response.json();
-  if(status)status.textContent="Daily dataset · "+demoDataset.demo_date+" · refreshed "+new Date(demoDataset.generated_at).toLocaleTimeString();
+  if(status)status.textContent="Hourly dataset · "+demoDataset.demo_date+" · refreshed "+new Date(demoDataset.generated_at).toLocaleTimeString();
   const ev=Array.isArray(demoDataset.events)?demoDataset.events:[];
   const count=(type)=>ev.filter(x=>x.type===type).length;
   const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
@@ -764,7 +764,7 @@ function renderDemoJourneyEvents(){
  target.innerHTML=events.slice(0,6).map(e=>{const label=String(e.type||"activity").replaceAll("_"," ");return '<div class="demo-event"><i></i><div><b>'+esc(label)+'</b><small>'+esc(e.subscriber_id||"SUB1001")+' · '+esc(e.offer||"WCNA campaign")+'</small></div><time>'+new Date(e.timestamp).toLocaleTimeString()+'</time></div>';}).join("");
 }
 function openDemoMyExtras(){window.open("./myextras.html?demo=SUB1001&campaign=WCNA-DEMO-002","_blank","noopener");}
-refreshDemoJourney();setInterval(tickLiveOps,2200);setInterval(refreshDemoJourney,60000);
+refreshDemoJourney();setInterval(tickLiveOps,1000);setInterval(refreshDemoJourney,60000);
 
 </script>
 </body></html>
