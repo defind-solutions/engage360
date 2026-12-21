@@ -39,7 +39,7 @@
     {
       "subscriber_id": "SUB1003",
       "segment": "Inactive",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 2.4,
       "last_activity_days": 37,
@@ -54,7 +54,7 @@
     {
       "subscriber_id": "SUB1004",
       "segment": "Frequent Add-on Buyer",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 3.1,
       "last_activity_days": 3,
@@ -99,7 +99,7 @@
     {
       "subscriber_id": "SUB1007",
       "segment": "Low Credit",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 5.2,
       "last_activity_days": 6,
@@ -114,7 +114,7 @@
     {
       "subscriber_id": "SUB1008",
       "segment": "Inactive",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 5.9,
       "last_activity_days": 42,
@@ -159,7 +159,7 @@
     {
       "subscriber_id": "SUB1011",
       "segment": "Heavy Data",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 8,
       "last_activity_days": 10,
@@ -174,7 +174,7 @@
     {
       "subscriber_id": "SUB1012",
       "segment": "Low Credit",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 8.7,
       "last_activity_days": 11,
@@ -219,7 +219,7 @@
     {
       "subscriber_id": "SUB1015",
       "segment": "Balanced Usage",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 10.8,
       "last_activity_days": 14,
@@ -234,7 +234,7 @@
     {
       "subscriber_id": "SUB1016",
       "segment": "Heavy Data",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 11.5,
       "last_activity_days": 15,
@@ -279,7 +279,7 @@
     {
       "subscriber_id": "SUB1019",
       "segment": "Frequent Add-on Buyer",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 13.6,
       "last_activity_days": 2,
@@ -294,7 +294,7 @@
     {
       "subscriber_id": "SUB1020",
       "segment": "Balanced Usage",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 14.3,
       "last_activity_days": 3,
@@ -339,7 +339,7 @@
     {
       "subscriber_id": "SUB1023",
       "segment": "Inactive",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 16.4,
       "last_activity_days": 37,
@@ -354,7 +354,7 @@
     {
       "subscriber_id": "SUB1024",
       "segment": "Frequent Add-on Buyer",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 17.1,
       "last_activity_days": 7,
@@ -399,7 +399,7 @@
     {
       "subscriber_id": "SUB1027",
       "segment": "Low Credit",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Suspended",
       "balance_bnd": 19.2,
       "last_activity_days": 10,
@@ -414,7 +414,7 @@
     {
       "subscriber_id": "SUB1028",
       "segment": "Inactive",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 19.9,
       "last_activity_days": 42,
@@ -459,7 +459,7 @@
     {
       "subscriber_id": "SUB1031",
       "segment": "Heavy Data",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 22,
       "last_activity_days": 14,
@@ -474,7 +474,7 @@
     {
       "subscriber_id": "SUB1032",
       "segment": "Low Credit",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 22.7,
       "last_activity_days": 15,
@@ -519,7 +519,7 @@
     {
       "subscriber_id": "SUB1035",
       "segment": "Balanced Usage",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 24.8,
       "last_activity_days": 2,
@@ -534,7 +534,7 @@
     {
       "subscriber_id": "SUB1036",
       "segment": "Heavy Data",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 25.5,
       "last_activity_days": 3,
@@ -579,7 +579,7 @@
     {
       "subscriber_id": "SUB1039",
       "segment": "Frequent Add-on Buyer",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 27.6,
       "last_activity_days": 6,
@@ -594,7 +594,7 @@
     {
       "subscriber_id": "SUB1040",
       "segment": "Balanced Usage",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Suspended",
       "balance_bnd": 28.3,
       "last_activity_days": 7,
@@ -639,7 +639,7 @@
     {
       "subscriber_id": "SUB1043",
       "segment": "Inactive",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 1.4,
       "last_activity_days": 37,
@@ -654,7 +654,7 @@
     {
       "subscriber_id": "SUB1044",
       "segment": "Frequent Add-on Buyer",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 2.1,
       "last_activity_days": 11,
@@ -699,7 +699,7 @@
     {
       "subscriber_id": "SUB1047",
       "segment": "Low Credit",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 4.2,
       "last_activity_days": 14,
@@ -714,7 +714,7 @@
     {
       "subscriber_id": "SUB1048",
       "segment": "Inactive",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 4.9,
       "last_activity_days": 42,
@@ -759,7 +759,7 @@
     {
       "subscriber_id": "SUB1051",
       "segment": "Heavy Data",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 7,
       "last_activity_days": 2,
@@ -774,7 +774,7 @@
     {
       "subscriber_id": "SUB1052",
       "segment": "Low Credit",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 7.7,
       "last_activity_days": 3,
@@ -819,7 +819,7 @@
     {
       "subscriber_id": "SUB1055",
       "segment": "Balanced Usage",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 9.8,
       "last_activity_days": 6,
@@ -834,7 +834,7 @@
     {
       "subscriber_id": "SUB1056",
       "segment": "Heavy Data",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 10.5,
       "last_activity_days": 7,
@@ -879,7 +879,7 @@
     {
       "subscriber_id": "SUB1059",
       "segment": "Frequent Add-on Buyer",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 12.6,
       "last_activity_days": 10,
@@ -894,7 +894,7 @@
     {
       "subscriber_id": "SUB1060",
       "segment": "Balanced Usage",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 13.3,
       "last_activity_days": 11,
@@ -939,7 +939,7 @@
     {
       "subscriber_id": "SUB1063",
       "segment": "Inactive",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 15.4,
       "last_activity_days": 37,
@@ -954,7 +954,7 @@
     {
       "subscriber_id": "SUB1064",
       "segment": "Frequent Add-on Buyer",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 16.1,
       "last_activity_days": 15,
@@ -999,7 +999,7 @@
     {
       "subscriber_id": "SUB1067",
       "segment": "Low Credit",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 18.2,
       "last_activity_days": 2,
@@ -1014,7 +1014,7 @@
     {
       "subscriber_id": "SUB1068",
       "segment": "Inactive",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 18.9,
       "last_activity_days": 42,
@@ -1059,7 +1059,7 @@
     {
       "subscriber_id": "SUB1071",
       "segment": "Heavy Data",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 21,
       "last_activity_days": 6,
@@ -1074,7 +1074,7 @@
     {
       "subscriber_id": "SUB1072",
       "segment": "Low Credit",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 21.7,
       "last_activity_days": 7,
@@ -1119,7 +1119,7 @@
     {
       "subscriber_id": "SUB1075",
       "segment": "Balanced Usage",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 23.8,
       "last_activity_days": 10,
@@ -1134,7 +1134,7 @@
     {
       "subscriber_id": "SUB1076",
       "segment": "Heavy Data",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 24.5,
       "last_activity_days": 11,
@@ -1179,7 +1179,7 @@
     {
       "subscriber_id": "SUB1079",
       "segment": "Frequent Add-on Buyer",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Suspended",
       "balance_bnd": 26.6,
       "last_activity_days": 14,
@@ -1194,7 +1194,7 @@
     {
       "subscriber_id": "SUB1080",
       "segment": "Balanced Usage",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 27.3,
       "last_activity_days": 15,
@@ -1239,7 +1239,7 @@
     {
       "subscriber_id": "SUB1083",
       "segment": "Inactive",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 29.4,
       "last_activity_days": 37,
@@ -1254,7 +1254,7 @@
     {
       "subscriber_id": "SUB1084",
       "segment": "Frequent Add-on Buyer",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 1.1,
       "last_activity_days": 3,
@@ -1299,7 +1299,7 @@
     {
       "subscriber_id": "SUB1087",
       "segment": "Low Credit",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 3.2,
       "last_activity_days": 6,
@@ -1314,7 +1314,7 @@
     {
       "subscriber_id": "SUB1088",
       "segment": "Inactive",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 3.9,
       "last_activity_days": 42,
@@ -1359,7 +1359,7 @@
     {
       "subscriber_id": "SUB1091",
       "segment": "Heavy Data",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 6,
       "last_activity_days": 10,
@@ -1374,7 +1374,7 @@
     {
       "subscriber_id": "SUB1092",
       "segment": "Low Credit",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Suspended",
       "balance_bnd": 6.7,
       "last_activity_days": 11,
@@ -1419,7 +1419,7 @@
     {
       "subscriber_id": "SUB1095",
       "segment": "Balanced Usage",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 8.8,
       "last_activity_days": 14,
@@ -1434,7 +1434,7 @@
     {
       "subscriber_id": "SUB1096",
       "segment": "Heavy Data",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 9.5,
       "last_activity_days": 15,
@@ -1479,7 +1479,7 @@
     {
       "subscriber_id": "SUB1099",
       "segment": "Frequent Add-on Buyer",
-      "plan": "Postpaid 30",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 11.6,
       "last_activity_days": 2,
@@ -1494,7 +1494,7 @@
     {
       "subscriber_id": "SUB1100",
       "segment": "Balanced Usage",
-      "plan": "Postpaid 50",
+      "plan": "Easi Prepaid",
       "account_status": "Active",
       "balance_bnd": 12.3,
       "last_activity_days": 3,
@@ -3452,5 +3452,8 @@
       "detail": "email sent simulated",
       "demo_only": true
     }
+  ],
+  "plan_types": [
+    "Easi Prepaid"
   ]
 }
