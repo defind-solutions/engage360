@@ -282,8 +282,8 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
   <button data-page="segments"><span class="ico">◉</span><span class="navtext">Segments & rules</span></button>
   <div class="navlabel">Commercial</div>
   <button data-page="products"><span class="ico">▣</span><span class="navtext">Product eligibility</span></button>
-  <button data-page="campaigns"><span class="ico">✉</span><span class="navtext">SMS campaigns</span></button>
-  <button data-page="engagement"><span class="ico">◉</span><span class="navtext">SMS & MyExtras monitor</span></button>
+  <button data-page="campaigns"><span class="ico">✉</span><span class="navtext">Email campaigns</span></button>
+  <button data-page="engagement"><span class="ico">◉</span><span class="navtext">Email & MyExtras monitor</span></button>
   <button data-page="campaignManager"><span class="ico">⚙</span><span class="navtext">Campaign manager</span></button>
   <button data-page="reports"><span class="ico">▤</span><span class="navtext">Analytics & audit</span></button>
   <div class="navlabel">Administration</div>
@@ -298,7 +298,7 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
 <div class="ops-head"><div><div class="ops-kicker"><i></i> ENGAGE360 INTELLIGENCE SYSTEM <span>SIMULATION NODE 01</span></div><h1>AI Engagement Command Centre</h1><p>Monitor subscriber signals, campaign routing, offer intelligence and MyExtras customer activity.</p></div><div class="ops-head-actions"><span class="ops-live"><i></i> SYSTEM ONLINE · DEMO</span><button class="btn primary" onclick="runFeed()">▶ Run workflow</button></div></div>
 <div class="ops-metrics">
 <div class="ops-metric"><i class="cyan">♙</i><div><small>SUBSCRIBERS PROCESSED</small><b id="m-subs">12</b><em>Latest report batch</em></div></div>
-<div class="ops-metric"><i class="violet">⌁</i><div><small>SMS GENERATED</small><b id="m-sms">0</b><em>Consent-eligible audience</em></div></div>
+<div class="ops-metric"><i class="violet">⌁</i><div><small>EMAIL CAMPAIGNS</small><b id="m-sms">0</b><em>Consent-eligible audience</em></div></div>
 <div class="ops-metric"><i class="mint">◇</i><div><small>OFFER MATCHES</small><b id="m-offers">0</b><em>Eligibility engine</em></div></div>
 <div class="ops-metric"><i class="gold">⚡</i><div><small>SUPPRESSED / EXCEPTIONS</small><b id="m-exceptions">0</b><em>Consent & priority rules</em></div></div></div>
 
@@ -307,7 +307,7 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
 <div class="takeup-preview" id="takeupPreview" hidden><div class="takeup-preview-title"><b>Recent customer activity</b><span>Local demo events</span></div><div id="takeupPreviewList"><p>No customer activity yet. Open MyExtras to begin the journey.</p></div><div class="takeup-preview-foot"><button type="button" onclick="go('engagement')">Open full engagement monitor →</button><button type="button" onclick="toggleTakeupPreview()">Close</button></div></div>
  <div class="takeup-body">
   <div class="takeup-stats">
-   <div><small>SMS QUEUED</small><b id="takeSms">0</b></div>
+   <div><small>EMAIL QUEUED</small><b id="takeSms">0</b></div>
    <div><small>LINK VISITS</small><b id="takeVisits">0</b></div>
    <div><small>OFFER SELECTIONS</small><b id="takeSelections">0</b></div>
    <div><small>DEMO PURCHASES</small><b id="takePurchases">0</b></div>
@@ -336,7 +336,7 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
 <div class="ops-bottom-grid"><div class="ops-panel"><div class="ops-panel-head"><div><span class="ops-label">ENGINE STATUS</span><h2>Intelligence modules</h2></div></div>
 <div class="agent-row"><i class="cyan">⌕</i><div><b>Subscriber classifier</b><small>Segment and behaviour engine</small></div><span>● READY</span></div><div class="agent-row"><i class="violet">◇</i><div><b>Offer recommendation</b><small>Product eligibility matching</small></div><span>● READY</span></div><div class="agent-row"><i class="mint">✉</i><div><b>MyExtras journey tracker</b><small>Visits, selections and purchases</small></div><span>● LOCAL</span></div><div class="agent-row"><i class="gold">⛨</i><div><b>Consent guard</b><small>Suppression and priority rules</small></div><span>● READY</span></div></div>
 <div class="ops-panel"><div class="ops-panel-head"><div><span class="ops-label">SYSTEM TELEMETRY</span><h2>Alerts & activity</h2></div><button class="text-action" onclick="go('reports')">View all →</button></div><div id="activity"></div><div class="route-footer"><span>Event stream · local simulation</span><button class="text-action" onclick="go('engagement')">Customer responses ↗</button></div></div>
-<div class="ops-panel pulse-panel"><div class="ops-panel-head"><div><span class="ops-label">CAMPAIGN PULSE</span><h2>Engagement pulse</h2></div><span class="ops-live"><i></i> DEMO</span></div><b class="pulse-number" id="pulseGenerated">0</b><small>SMS generated</small><svg viewBox="0 0 320 105" preserveAspectRatio="none"><path d="M0 85 C28 82 28 45 58 55 S92 75 120 45 S158 62 185 30 S222 58 245 38 S280 45 320 12 L320 105 L0 105Z" fill="#6e80ff33"/><path d="M0 85 C28 82 28 45 58 55 S92 75 120 45 S158 62 185 30 S222 58 245 38 S280 45 320 12" fill="none" stroke="#8e9cff" stroke-width="2.5"/></svg><div class="pulse-foot"><span>Campaign activity</span><b id="pulseAudience">12 profiles</b></div><button class="btn" onclick="go('engagement')">Open engagement monitor ↗</button></div></div>
+<div class="ops-panel pulse-panel"><div class="ops-panel-head"><div><span class="ops-label">CAMPAIGN PULSE</span><h2>Engagement pulse</h2></div><span class="ops-live"><i></i> DEMO</span></div><b class="pulse-number" id="pulseGenerated">0</b><small>Email campaigns generated</small><svg viewBox="0 0 320 105" preserveAspectRatio="none"><path d="M0 85 C28 82 28 45 58 55 S92 75 120 45 S158 62 185 30 S222 58 245 38 S280 45 320 12 L320 105 L0 105Z" fill="#6e80ff33"/><path d="M0 85 C28 82 28 45 58 55 S92 75 120 45 S158 62 185 30 S222 58 245 38 S280 45 320 12" fill="none" stroke="#8e9cff" stroke-width="2.5"/></svg><div class="pulse-foot"><span>Campaign activity</span><b id="pulseAudience">12 profiles</b></div><button class="btn" onclick="go('engagement')">Open engagement monitor ↗</button></div></div>
 <div class="ops-disclaimer">SIMULATION ENVIRONMENT · Sample data only. No operator systems or external SMS networks connected.</div>
 <div style="display:none"><div id="segmentDonut"><div><b id="segmentTotal">12</b><small>PROFILES</small></div></div><div id="segmentLegend"></div><div id="segmentBars"></div><table><tbody id="latestActions"></tbody></table><span id="wf-ingest"></span><span id="wf-understand"></span><span id="wf-match"></span><span id="wf-activate"></span></div>
 </section>
@@ -363,10 +363,10 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
    <div class="panel"><div class="tablewrap"><table><thead><tr><th>Segment</th><th>Add-on</th><th>Price</th><th>Current availability</th><th>Change</th></tr></thead><tbody id="eligibilityRows"></tbody></table></div></div>
   </section>
   <section id="page-campaigns" class="page hidden">
-   <div class="pagehead"><div><h1>Personalised SMS campaigns</h1><div class="sub">Generated messages, recommended add-ons and delivery simulation.</div></div><div class="actions"><button class="btn" onclick="exportSMS()">Export SMS queue</button><button class="btn primary" onclick="simulateSend()">Simulate SMS dispatch</button></div></div>
-   <div class="notice">No messages are sent to real phone numbers. Dispatch changes the local queue status to “Simulated sent”.</div>
+   <div class="pagehead"><div><h1>Personalised Email campaigns</h1><div class="sub">Generated messages, recommended add-ons and delivery simulation.</div></div><div class="actions"><button class="btn" onclick="exportSMS()">Export Email campaign queue</button><button class="btn primary" onclick="simulateSend()">Simulate SMS dispatch</button></div></div>
+   <div class="notice">No emails are sent externally. Dispatch updates the local demo campaign outbox only.</div>
    <div class="cols">
-    <div class="panel"><div class="panelhead"><h3>SMS automation test console</h3><span class="status blue">SIMULATED</span></div>
+    <div class="panel"><div class="panelhead"><h3>Email automation test console</h3><span class="status blue">SIMULATED</span></div>
      <p class="sub">Test the campaign dispatch flow without a SIM, SMS provider, phone number or network delivery.</p>
      <div class="rulebox"><div class="tiny muted">TEST CHANNEL</div><h4 style="margin:5px 0">In-app delivery simulator</h4><p class="tiny muted">Creates a visible test notification and updates the demo outbox. Nothing is sent outside this browser.</p><button class="btn primary" onclick="simulatePushPreview()">▶ Run test notification</button></div>
      <div class="kpirow"><div><b id="pushGenerated">0</b><span>Test notifications</span></div><div><b id="pushLast">—</b><span>Latest test</span></div></div>
@@ -378,13 +378,13 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
      <div class="tiny muted" style="margin-top:10px">This preview is an in-app simulation, not an operating-system push notification.</div>
     </div>
    </div>
-   <div class="panel"><div class="panelhead"><h3>Generated SMS queue</h3><span class="tiny muted" id="queueCount">0 messages</span></div><div class="tablewrap"><table><thead><tr><th>Subscriber</th><th>Segment</th><th>Personalised SMS</th><th>Offer</th><th>Characters</th><th>Status</th></tr></thead><tbody id="smsRows"></tbody></table></div></div>
+   <div class="panel"><div class="panelhead"><h3>Generated Email campaign queue</h3><span class="tiny muted" id="queueCount">0 messages</span></div><div class="tablewrap"><table><thead><tr><th>Subscriber</th><th>Segment</th><th>Personalised SMS</th><th>Offer</th><th>Characters</th><th>Status</th></tr></thead><tbody id="smsRows"></tbody></table></div></div>
   </section>
   <section id="page-engagement" class="page hidden">
    <div class="pagehead"><div><h1>SMS & MyExtras Engagement Monitor</h1><div class="sub">Track outbound campaign messages and the customer journey from SMS link visit to offer purchase.</div></div><div class="actions"><span class="status green">LOCAL SIMULATION</span><button class="btn" onclick="renderEngagement()">↻ Refresh activity</button></div></div>
    <div class="notice"><b>Simulation tracking.</b> Outbound events and MyExtras visits are stored in this browser. Cross-device real-time tracking requires a shared backend (for example Firebase); GitHub Pages alone cannot synchronise events from a customer's separate phone.</div>
    <div class="cards">
-    <div class="card metric"><span class="mi">✉</span><div class="label">SMS generated</div><div class="num" id="eng-sms">0</div><div class="hint">Messages in current queue</div></div>
+    <div class="card metric"><span class="mi">✉</span><div class="label">Email campaigns generated</div><div class="num" id="eng-sms">0</div><div class="hint">Messages in current queue</div></div>
     <div class="card metric"><span class="mi">↗</span><div class="label">MyExtras link visits</div><div class="num" id="eng-visits">0</div><div class="hint">Tracked in this browser</div></div>
     <div class="card metric"><span class="mi">◇</span><div class="label">Offer selections</div><div class="num" id="eng-selects">0</div><div class="hint">Customer intent signals</div></div>
     <div class="card metric"><span class="mi">✓</span><div class="label">Demo purchases</div><div class="num" id="eng-purchases">0</div><div class="hint">Simulated confirmations</div></div>
@@ -432,7 +432,7 @@ let cfg={data:85,voice:85,inactive:30,low:2};
 const $=id=>document.getElementById(id);
 const money=n=>"BND "+Number(n||0).toFixed(2);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=({dashboard:"Overview",feed:"Report feeds",subscribers:"Subscribers",segments:"Segments & rules",products:"Product eligibility",campaigns:"SMS campaigns",reports:"Analytics & audit",settings:"Data & settings",engagement:"SMS & MyExtras monitor",campaignManager:"Campaign manager"})[page];renderAll();}
+function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=({dashboard:"Overview",feed:"Report feeds",subscribers:"Subscribers",segments:"Segments & rules",products:"Product eligibility",campaigns:"Email campaigns",reports:"Analytics & audit",settings:"Data & settings",engagement:"Email & MyExtras monitor",campaignManager:"Campaign manager"})[page];renderAll();}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 function classify(s){
  if(Number(s.last_activity_days)>=cfg.inactive)return "Inactive";
@@ -479,20 +479,20 @@ function runFeed(){
   let seg=classify(s);counts[seg]=(counts[seg]||0)+1;
   let decision="Suppressed",reason="",offer=null,msg="";
   if(String(s.marketing_opt_in).toLowerCase()!=="yes"){reason="Marketing consent is not enabled.";}
-  else if(seg==="Inactive"){offer=offerFor(seg,s);msg=messageFor(seg,s,offer);decision="SMS generated";reason="No usage for "+s.last_activity_days+" days; reactivation priority.";}
-  else if(seg==="No Credit"){offer=null;msg=messageFor(seg,s,null);decision="SMS generated";reason="Account balance is zero; recharge reminder priority.";}
-  else if(seg==="Low Credit"){offer=null;msg=messageFor(seg,s,null);decision="SMS generated";reason="Balance below configured threshold.";}
+  else if(seg==="Inactive"){offer=offerFor(seg,s);msg=messageFor(seg,s,offer);decision="Email campaigns generated";reason="No usage for "+s.last_activity_days+" days; reactivation priority.";}
+  else if(seg==="No Credit"){offer=null;msg=messageFor(seg,s,null);decision="Email campaigns generated";reason="Account balance is zero; recharge reminder priority.";}
+  else if(seg==="Low Credit"){offer=null;msg=messageFor(seg,s,null);decision="Email campaigns generated";reason="Balance below configured threshold.";}
   else if(["Heavy Data","Heavy Voice","Frequent Add-on Buyer"].includes(seg)){
     offer=offerFor(seg,s);
-    if(offer){msg=messageFor(seg,s,offer);decision="SMS generated";reason="Behaviour matched "+seg+" rule and add-on eligibility.";}
+    if(offer){msg=messageFor(seg,s,offer);decision="Email campaigns generated";reason="Behaviour matched "+seg+" rule and add-on eligibility.";}
     else reason="No active eligible add-on is configured for this segment.";
   } else reason="No campaign rule matched this subscriber.";
-  if(decision==="SMS generated"){generated++;if(offer)offers++;smsQueue.push({subscriber_id:s.subscriber_id,segment:seg,message:msg,offer_id:offer?.addon_id||"",offer_name:offer?.addon_name||"Recharge / reactivation",price:offer?.price_bnd||0,status:"Queued",reason,characters:msg.length});}
+  if(decision==="Email campaigns generated"){generated++;if(offer)offers++;smsQueue.push({subscriber_id:s.subscriber_id,segment:seg,message:msg,offer_id:offer?.addon_id||"",offer_name:offer?.addon_name||"Recharge / reactivation",price:offer?.price_bnd||0,status:"Queued",reason,characters:msg.length});}
   else supp++;
   audit.push({time:now,subscriber_id:s.subscriber_id,segment:seg,decision,reason,offer:offer?.addon_name||"—"});
  });
  $("m-subs").textContent=subs.length;$("m-sms").textContent=generated;$("m-offers").textContent=offers;$("m-exceptions").textContent=supp;
- activity.unshift({title:"Automation run completed",desc:`${subs.length} subscribers evaluated · ${generated} SMS generated · ${offers} add-on recommendations · ${supp} suppressed.`});
+ activity.unshift({title:"Automation run completed",desc:`${subs.length} subscribers evaluated · ${generated} Email campaigns generated · ${offers} add-on recommendations · ${supp} suppressed.`});
  activity=activity.slice(0,10);
  feedHistory.unshift({id:"RPT-DEMO-"+String(runNo).padStart(3,"0"),source:"Simulated report feed",records:subs.length,result:"Processed",time:now});
  renderAll();go("dashboard");
@@ -507,7 +507,7 @@ function renderDashboard(){
  if($("segmentLegend"))$("segmentLegend").innerHTML=entries.slice(0,6).map(([k,v],i)=>'<span class="legend-item"><i class="legend-dot" style="background:'+palette[i%palette.length]+'"></i>'+esc(k)+' <b>'+v+'</b></span>').join("");
  $("segmentBars").innerHTML=entries.map(([k,v])=>`<div class="barrow"><span>${esc(k)}</span><div class="bar ${k==="No Credit"||k==="Inactive"?"amber":k==="Heavy Data"?"blue":""}"><span style="width:${100*v/total}%"></span></div><b>${v}</b></div>`).join("")||'<div class="empty">No subscriber data loaded.</div>';
  $("activity").innerHTML=activity.slice(0,6).map(a=>`<div class="feeditem"><span class="dot"></span><div><b>${esc(a.title)}</b><p>${esc(a.desc)}</p></div></div>`).join("")||'<div class="empty">No activity yet. Run a report feed to begin.</div>';
- $("latestActions").innerHTML=audit.slice(0,8).map(a=>{let q=smsQueue.find(x=>x.subscriber_id===a.subscriber_id);return `<tr><td>${esc(a.subscriber_id)}</td><td>${esc(a.segment)}</td><td>${esc(q?.offer_name||"—")}</td><td><span class="status ${a.decision==="SMS generated"?"green":"yellow"}">${esc(a.decision)}</span></td><td>${esc(a.reason)}</td></tr>`}).join("")||'<tr><td colspan="5" class="empty">No processed actions yet.</td></tr>';
+ $("latestActions").innerHTML=audit.slice(0,8).map(a=>{let q=smsQueue.find(x=>x.subscriber_id===a.subscriber_id);return `<tr><td>${esc(a.subscriber_id)}</td><td>${esc(a.segment)}</td><td>${esc(q?.offer_name||"—")}</td><td><span class="status ${a.decision==="Email campaigns generated"?"green":"yellow"}">${esc(a.decision)}</span></td><td>${esc(a.reason)}</td></tr>`}).join("")||'<tr><td colspan="5" class="empty">No processed actions yet.</td></tr>';
  const done=audit.length>0; if($("pulseGenerated"))$("pulseGenerated").textContent=smsQueue.length; if($("pulseAudience"))$("pulseAudience").textContent=subs.length+" profiles"; const stages=["wf-ingest","wf-understand","wf-match","wf-activate"];
  stages.forEach((id,i)=>{const el=$(id);if(el){el.textContent=done?(i===3?(smsQueue.length?"Queued":"Evaluated"):"Complete"):"Ready";el.classList.toggle("done",done&&(i<3||smsQueue.length>0));}});
  document.querySelectorAll(".workflow-connector i").forEach((el,i)=>el.style.width=done?(i===2?(smsQueue.length?"100%":"45%"):"100%"):"0%");
@@ -529,7 +529,7 @@ function renderProducts(){
 function setEligibility(i,v){eligibility[i].current_setting=v;renderProducts();activity.unshift({title:"Product eligibility changed",desc:eligibility[i].segment+" / "+eligibility[i].addon_id+" set to "+v+" (simulation)."});}
 function renderSMS(){
  $("queueCount").textContent=smsQueue.length+" messages";
- $("smsRows").innerHTML=smsQueue.map(q=>`<tr><td><b>${esc(q.subscriber_id)}</b></td><td>${esc(q.segment)}</td><td style="white-space:normal;min-width:260px;max-width:420px">${esc(q.message)}</td><td>${esc(q.offer_name)}</td><td>${q.characters}</td><td><span class="status ${q.status==="Simulated sent"?"green":"yellow"}">${esc(q.status)}</span></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No SMS generated yet. Run a report feed first.</td></tr>';
+ $("smsRows").innerHTML=smsQueue.map(q=>`<tr><td><b>${esc(q.subscriber_id)}</b></td><td>${esc(q.segment)}</td><td style="white-space:normal;min-width:260px;max-width:420px">${esc(q.message)}</td><td>${esc(q.offer_name)}</td><td>${q.characters}</td><td><span class="status ${q.status==="Simulated sent"?"green":"yellow"}">${esc(q.status)}</span></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No Email campaigns generated yet. Run a report feed first.</td></tr>';
 }
 let simulatedPushCount=0;
 function simulatePushPreview(){
@@ -548,11 +548,11 @@ function simulatePushPreview(){
  activity.unshift({title:"WCNA SMS test preview created",desc:"Compact MyDST-style bilingual SMS preview and mobile MyExtras link prepared for "+q.subscriber_id+"."});
  renderAll();
 }
-function simulateSend(){let n=0;smsQueue.forEach(q=>{if(q.status==="Queued"){q.status="Simulated sent";q.delivery_channel="Local simulator";q.dispatched_at=new Date().toLocaleString();n++;}});sent+=n;activity.unshift({title:"SMS dispatch simulated",desc:n+" messages moved through the local test outbox. No real SMS was transmitted."});renderAll();alert(n+" messages processed by the local simulator. No real SMS was transmitted.");}
+function simulateSend(){let n=0;smsQueue.forEach(q=>{if(q.status==="Queued"){q.status="Simulated sent";q.delivery_channel="Local simulator";q.dispatched_at=new Date().toLocaleString();n++;}});sent+=n;activity.unshift({title:"Email campaign dispatch simulated",desc:n+" messages moved through the local test outbox. No real SMS was transmitted."});renderAll();alert(n+" messages processed by the local simulator. No real SMS was transmitted.");}
 function renderReports(){
  $("r-sms").textContent=smsQueue.length;$("r-sent").textContent=smsQueue.filter(x=>x.status==="Simulated sent").length;$("r-supp").textContent=audit.filter(x=>x.decision==="Suppressed").length;
  let val=smsQueue.reduce((n,q)=>n+Number(q.price||0),0);$("r-value").textContent=money(val);
- $("auditRows").innerHTML=audit.map(a=>`<tr><td>${esc(a.time)}</td><td>${esc(a.subscriber_id)}</td><td>${esc(a.segment)}</td><td><span class="status ${a.decision==="SMS generated"?"green":"yellow"}">${esc(a.decision)}</span></td><td>${esc(a.reason)}</td><td>${esc(a.offer)}</td></tr>`).join("")||'<tr><td colspan="6" class="empty">No audit records yet.</td></tr>';
+ $("auditRows").innerHTML=audit.map(a=>`<tr><td>${esc(a.time)}</td><td>${esc(a.subscriber_id)}</td><td>${esc(a.segment)}</td><td><span class="status ${a.decision==="Email campaigns generated"?"green":"yellow"}">${esc(a.decision)}</span></td><td>${esc(a.reason)}</td><td>${esc(a.offer)}</td></tr>`).join("")||'<tr><td colspan="6" class="empty">No audit records yet.</td></tr>';
 }
 function renderFeed(){$("feedRows").textContent=subs.length;$("feedHistory").innerHTML=feedHistory.map(f=>`<tr><td>${esc(f.id)}</td><td>${esc(f.source)}</td><td>${f.records}</td><td><span class="status green">${f.result}</span></td><td>${esc(f.time)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No reports processed yet.</td></tr>';}
 let campaignConfig={c002Status:"open",c002Sequence:"restart"};
@@ -563,12 +563,12 @@ function saveCampaignSequence(){campaignConfig.c002Sequence=$("c002Sequence").va
 function renderCampaignManager(){const status=$("c002Status");if(status)status.value=campaignConfig.c002Status;const seq=$("c002Sequence");if(seq)seq.value=campaignConfig.c002Sequence;const labels={draft:"Draft",open:"Open",paused:"Paused",closed:"Closed"};const colors={draft:"blue",open:"green",paused:"yellow",closed:"red"};const badge=$("c002StatusBadge"),register=$("c002RegisterStatus"),help=$("c002StatusHelp");if(badge){badge.className="status "+colors[campaignConfig.c002Status];badge.textContent=labels[campaignConfig.c002Status];}if(register){register.className="status "+colors[campaignConfig.c002Status];register.textContent=labels[campaignConfig.c002Status];}if(help)help.textContent=({draft:"Draft: configure this campaign, but do not execute it.",open:"Open: this campaign is available for simulated automated execution.",paused:"Paused: temporarily prevent new simulated campaign execution.",closed:"Closed: campaign has ended and should not be executed."})[campaignConfig.c002Status];}
 function engagementEvents(){try{return JSON.parse(localStorage.getItem("engage360-myextras-events")||"[]")}catch(e){return[]}}
 function saveEngagementEvent(type,subscriber,detail){const events=engagementEvents();events.unshift({id:"EVT-"+Date.now(),time:new Date().toLocaleString(),subscriber_id:subscriber||"SUB1001",campaign:"WCNA · Campaign 002",type,detail:detail||"",source:"MyExtras demo"});localStorage.setItem("engage360-myextras-events",JSON.stringify(events.slice(0,200)));renderEngagement();}
-function simulateEngagementEvent(type){const q=smsQueue[0];if(!q){alert("Generate the SMS queue first by running a report feed.");return;}const labels={visit:"MyExtras link opened",select:"6GB / BND 10 offer selected",purchase:"Demo purchase confirmed"};saveEngagementEvent(type,q.subscriber_id,labels[type]);}
+function simulateEngagementEvent(type){const q=smsQueue[0];if(!q){alert("Generate the Email campaign queue first by running a report feed.");return;}const labels={visit:"MyExtras link opened",select:"6GB / BND 10 offer selected",purchase:"Demo purchase confirmed"};saveEngagementEvent(type,q.subscriber_id,labels[type]);}
 function renderEngagement(){
  const events=engagementEvents(),visits=events.filter(x=>x.type==="visit").length,selects=events.filter(x=>x.type==="select").length,purchases=events.filter(x=>x.type==="purchase").length;
  $("eng-sms").textContent=smsQueue.length;$("eng-visits").textContent=visits;$("eng-selects").textContent=selects;$("eng-purchases").textContent=purchases;
  $("eng-outbound").innerHTML=smsQueue.map(q=>'<tr><td><b>'+esc(q.subscriber_id)+'</b></td><td>'+esc(q.segment)+'</td><td>WCNA · '+esc(q.offer_name)+'</td><td><span class="status '+(q.status==="Simulated sent"?"green":"yellow")+'">'+esc(q.status)+'</span></td></tr>').join("")||'<tr><td colspan="4" class="empty">No messages yet. Run a report feed.</td></tr>';
- const max=Math.max(1,smsQueue.length),rows=[["SMS generated",smsQueue.length],["Link visits",visits],["Offer selections",selects],["Purchases",purchases]];
+ const max=Math.max(1,smsQueue.length),rows=[["Email campaigns generated",smsQueue.length],["Link visits",visits],["Offer selections",selects],["Purchases",purchases]];
  $("eng-funnel").innerHTML=rows.map((r,i)=>'<div style="margin:13px 0"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px"><b>'+r[0]+'</b><strong>'+r[1]+'</strong></div><div style="height:9px;background:#edf2ef;border-radius:20px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,r[1]/max*100)+'%;background:linear-gradient(90deg,#126c55,#52b993);border-radius:20px"></div></div></div>').join("");
  $("eng-events").innerHTML=events.map(e=>'<tr><td>'+esc(e.time)+'</td><td><b>'+esc(e.subscriber_id)+'</b></td><td>'+esc(e.campaign)+'</td><td><span class="status '+(e.type==="purchase"?"green":e.type==="visit"?"blue":"yellow")+'">'+esc(e.type)+'</span></td><td>'+esc(e.detail)+'</td></tr>').join("")||'<tr><td colspan="5" class="empty">No customer responses yet. Open a MyExtras link or use the test event controls.</td></tr>';
  $("eng-last-refresh").textContent="Updated "+new Date().toLocaleTimeString();
@@ -637,9 +637,9 @@ function renderDemoJourneyEvents(){
  const target=document.getElementById("demoEventList");if(!target||!demoDataset)return;
  const ev=(demoDataset.events||[]).slice().sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
  if(!ev.length){target.innerHTML='<div class="empty">Daily demo data will appear after the first scheduled refresh.</div>';return;}
- const visible=ev.slice(0,Math.min(6,Math.max(3,demoFeedCursor+1)));
+ const visible=Array.from({length:Math.min(6,ev.length)},(_,i)=>ev[(demoFeedCursor+i)%ev.length]);
  target.innerHTML=visible.map(e=>{const label=String(e.type||"activity").replaceAll("_"," ");return '<div class="demo-event"><i></i><div><b>'+esc(label)+'</b><small>'+esc(e.subscriber_id)+' · '+esc(e.offer||"WCNA campaign")+'</small></div><time>'+new Date(e.timestamp).toLocaleTimeString()+'</time></div>';}).join("");
- demoFeedCursor=Math.min(demoFeedCursor+1,ev.length-1);
+ demoFeedCursor=(demoFeedCursor+1)%ev.length;
 }
 function openDemoMyExtras(){window.open("./myextras.html?demo=SUB1001&campaign=WCNA-DEMO-002","_blank","noopener");}
 refreshDemoJourney();setInterval(()=>{renderDemoJourneyEvents();},4500);setInterval(refreshDemoJourney,60000);
