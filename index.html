@@ -269,6 +269,54 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
 /* Live demo journey stream */
 .demo-stream{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin:0 0 18px}.demo-stream .panel{background:linear-gradient(135deg,#eef7fb,#f4f1fb 58%,#eef8f2);border-color:#dce9ef}.demo-stream-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.demo-stream-head h2{font-size:14px;margin:3px 0}.demo-stream-meta{font-size:10px;color:#71818a}.demo-event-list{display:grid;gap:7px;max-height:220px;overflow:auto}.demo-event{display:grid;grid-template-columns:8px 1fr auto;gap:9px;align-items:center;background:#ffffffc9;border:1px solid #e5edf0;border-radius:9px;padding:8px 10px;animation:demoArrival .35s ease}.demo-event i{width:7px;height:7px;border-radius:50%;background:#168c76;box-shadow:0 0 0 4px #dff3ec}.demo-event b{display:block;font-size:10px;color:#28495a}.demo-event small{display:block;font-size:9px;color:#80909a;margin-top:2px}.demo-event time{font-size:8px;color:#8b9aa2}.demo-email{background:linear-gradient(145deg,#f2edfb,#eef6ff)!important}.demo-email-preview{background:white;border:1px solid #e4e7f0;border-radius:12px;padding:12px;margin:10px 0}.demo-email-preview b{font-size:11px;color:#3d4d72}.demo-email-preview p{font-size:10px;color:#69788b;line-height:1.55;margin:6px 0}.demo-email-actions{display:flex;gap:8px;flex-wrap:wrap}.demo-email-actions .btn{font-size:10px}.demo-stats{display:flex;gap:14px;flex-wrap:wrap}.demo-stats b{display:block;font-size:18px;color:#176b50}.demo-stats small{font-size:9px;color:#71818a}.demo-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20a77b;box-shadow:0 0 0 4px #d9f2e8;margin-right:5px;animation:demoPulse 1.6s infinite}@keyframes demoPulse{50%{box-shadow:0 0 0 7px #d9f2e800}}@keyframes demoArrival{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(max-width:900px){.demo-stream{grid-template-columns:1fr}}
 .delivery-ops{margin:0 0 16px;padding:15px 17px;border-radius:15px;border:1px solid #d7e6ed;background:linear-gradient(115deg,#eaf4fb,#f1effb 48%,#eaf7f0);box-shadow:0 8px 22px #31556c12}.delivery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.delivery-head h2{font-size:14px;color:#24475a;margin:3px 0}.delivery-head small{font-size:9px;color:#7b8e99}.delivery-state{font-size:8px;font-weight:900;color:#16765d;background:#dff4e9;border:1px solid #ccebdd;border-radius:30px;padding:7px 9px;white-space:nowrap}.delivery-state i{display:inline-block;width:6px;height:6px;background:#27a77b;border-radius:50%;margin-right:5px;animation:demoPulse 1.5s infinite}.delivery-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px}.delivery-channel,.delivery-campaigns{min-width:0;border:1px solid #ffffffd9;border-radius:11px;background:#ffffffc9;padding:11px 12px}.delivery-channel.email{background:linear-gradient(140deg,#fff,#eef7ff);border-color:#d9e9f4}.delivery-channel.sms{background:linear-gradient(140deg,#fff,#f2efff);border-color:#e5def4}.delivery-channel-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:#35556a}.delivery-channel-top span{font-size:7px;font-weight:900;color:#718b9a;background:#edf3f6;padding:4px 6px;border-radius:5px}.delivery-channel>strong{display:block;font-size:25px;color:#236d8d;margin-top:9px;line-height:1}.delivery-channel.sms>strong{color:#7658a9}.delivery-channel>small{font-size:8px;color:#80909b}.delivery-track{height:5px;border-radius:8px;background:#e5edf2;overflow:hidden;margin:10px 0 7px}.delivery-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4a9cc0,#45bd96);border-radius:8px;transition:width .5s}.sms .delivery-track i{background:linear-gradient(90deg,#9272c5,#55a8c5)}.delivery-foot{display:flex;justify-content:space-between;gap:4px;font-size:8px;color:#71828d}.delivery-foot span:last-child{color:#b36b55}.delivery-campaign-list{display:grid;gap:7px;margin-top:8px}.delivery-campaign{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #e8edf0;padding-top:7px;font-size:8px;color:#456477}.delivery-campaign b{font-size:8px;color:#2d4f62}.delivery-campaign span{color:#168264;white-space:nowrap}.delivery-failures{margin-top:10px;border:1px solid #f0ded9;border-radius:10px;background:#fff9f7;padding:9px 11px}.delivery-failure-head{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:#845a50}.delivery-failure-head span{font-weight:800;color:#b66c56}.delivery-failure-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}.delivery-failure{background:#fff;border:1px solid #f2e6e2;border-radius:7px;padding:7px 8px;min-width:0}.delivery-failure b{display:block;color:#8d5145;font-size:8px}.delivery-failure small{display:block;color:#9a8983;font-size:7px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.delivery-disclaimer{font-size:8px;color:#8b969c;margin:8px 0 0}@media(max-width:900px){.delivery-grid{grid-template-columns:1fr 1fr}.delivery-campaigns{grid-column:1/-1}.delivery-failure-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.delivery-ops{padding:12px}.delivery-head{align-items:flex-start}.delivery-grid{grid-template-columns:1fr}.delivery-campaigns{grid-column:auto}.delivery-failure-list{grid-template-columns:1fr}}
+
+/* PRIORITY REDESIGN · unified intelligence workspace */
+:root{--bg:#07131c;--ink:#e8f3f6;--muted:#8ba2ad;--line:#203744;--panel:#0d202b;--green:#43d5ae;--green2:#103b37;--shadow:0 18px 50px #020a1080}
+body{background:radial-gradient(ellipse at 70% -20%,#143b46 0%,transparent 45%),#07131c;color:#e8f3f6;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+.app{grid-template-columns:76px minmax(0,1fr);background:transparent}
+.sidebar{position:sticky;top:0;height:100vh;overflow:visible;z-index:10;padding:18px 10px;background:linear-gradient(180deg,#0b202b,#091923);border-right:1px solid #1b3541;box-shadow:8px 0 35px #020a1040;gap:22px}
+.brand{justify-content:center;padding:0}.brand>div:last-child,.navlabel,.navtext,.sidefoot{display:none!important}
+.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#baf7e6,#36b994);color:#07382e;box-shadow:0 8px 24px #35cba544}
+.nav{display:flex;flex-direction:column;gap:8px}.nav button{width:48px;height:48px;justify-content:center;margin:0;padding:0;border:1px solid transparent;border-radius:15px;color:#83a1ad;position:relative}
+.nav button .ico{font-size:18px;width:auto}.nav button:hover{transform:translateY(-1px);background:#163440;color:#eafff8;border-color:#285363}
+.nav button.active{background:linear-gradient(145deg,#17483f,#123a3d);border-color:#2d806e;color:#8ff0d0;box-shadow:inset 0 0 0 1px #45d2aa22,0 8px 22px #020a1040}
+.nav button:after{content:attr(data-tip);position:absolute;left:60px;top:50%;transform:translateY(-50%) translateX(-4px);padding:8px 10px;border-radius:8px;background:#e9fff7;color:#123a35;font-size:10px;font-weight:800;white-space:nowrap;opacity:0;pointer-events:none;transition:.16s;box-shadow:0 8px 20px #0005}
+.nav button:hover:after{opacity:1;transform:translateY(-50%) translateX(0)}
+.main{min-width:0}.topbar{height:66px;padding:0 28px;background:#091923dd;border-bottom:1px solid #1b3541;backdrop-filter:blur(20px);color:#d9e9ed}
+.crumb{color:#7e9aa6}.crumb strong{color:#eaf8f5!important}.crumb b{color:#d7ece8}.topbar-separator{margin:0 10px;color:#3d6571}
+.topright{gap:10px}.topright .pill{background:#143c38;color:#75e8c2;border:1px solid #245c50}
+.avatar{background:#183b45;color:#a8f1d8}
+.global-command{display:flex;align-items:center;gap:10px;min-width:270px;padding:8px 11px;border:1px solid #284451;border-radius:11px;background:#102631;color:#90aab4;text-align:left;font:600 10px inherit;cursor:pointer}
+.global-command>span:first-child{font-size:17px;color:#64dcb8}.global-command kbd,.command-dialog kbd{margin-left:auto;padding:3px 6px;border:1px solid #36515c;border-radius:5px;background:#142c37;color:#a9c1ca;font:9px ui-monospace,monospace}
+.content{max-width:1700px;padding:27px 30px 48px}
+.page{animation:workspaceEnter .28s ease both}@keyframes workspaceEnter{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* Less chrome, stronger visual hierarchy */
+.ops-head,.ops-metrics,.takeup-window,.delivery-ops,.ops-main-grid,.ops-bottom-grid{filter:saturate(.9)}
+.ops-head h1{letter-spacing:-1.3px}.ops-head p{color:#91aab5}
+.ops-metric,.takeup-window,.delivery-ops,.ops-panel,.panel,.card{background:linear-gradient(145deg,#102531,#0b1d28)!important;border-color:#203d49!important;box-shadow:0 12px 34px #020a1040!important;color:#e7f4f5}
+.ops-metric small,.ops-metric em,.takeup-window small,.ops-panel p,.ops-panel small{color:#8ca7b2}
+.ops-metric b,.takeup-window h2,.ops-panel h2,.ops-panel h3,.panel h3{color:#e7f4f5}
+.delivery-channel,.delivery-campaign,.delivery-failures,.demo-event,.demo-email{background:#102a35!important;border-color:#234653!important;color:#e3f2f2}
+.delivery-channel small,.delivery-foot,.delivery-failure small,.delivery-campaign span{color:#92adb7}
+button.btn,.btn{border-color:#2a4b57}
+.btn:not(.primary){background:#132d39;color:#c7dce1}
+.btn.primary{background:linear-gradient(110deg,#36c59b,#1a967f);border:0;color:#062c28}
+.command-palette{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:12vh 18px 24px}
+.command-palette.open{display:flex}.command-scrim{position:absolute;inset:0;background:#020a10c9;backdrop-filter:blur(8px)}
+.command-dialog{position:relative;width:min(590px,100%);max-height:76vh;overflow:hidden;border:1px solid #315361;border-radius:18px;background:linear-gradient(145deg,#102733,#0a1a24);box-shadow:0 30px 100px #0009;animation:paletteIn .18s ease}
+@keyframes paletteIn{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
+.command-search{display:flex;align-items:center;gap:12px;padding:17px 18px;border-bottom:1px solid #24414c;color:#62dcb7;font-size:20px}
+.command-search input{width:100%;border:0;outline:0;background:transparent;color:#effaf8;font:500 13px inherit}.command-search input::placeholder{color:#78939e}
+.command-caption{padding:13px 18px 7px;color:#6f929e;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.command-items{padding:4px 9px 10px;max-height:52vh;overflow:auto}
+.command-items button{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#dcebed;text-align:left;cursor:pointer}
+.command-items button:hover,.command-items button:focus{outline:0;background:#173743;border-color:#2b5c65}
+.command-items button>i{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#153b3d;color:#69dfb9;font-style:normal;font-size:16px}
+.command-items button span{display:block;flex:1}.command-items button b,.command-items button small{display:block}.command-items button b{font-size:11px}.command-items button small{margin-top:3px;color:#829faa;font-size:9px}
+.command-foot{display:flex;justify-content:space-between;gap:8px;padding:11px 17px;border-top:1px solid #24414c;color:#75919c;font-size:8px}
+.command-foot kbd{margin:0 2px}
+@media(max-width:760px){.app{grid-template-columns:58px minmax(0,1fr)}.sidebar{padding:13px 5px}.logo{width:38px;height:38px}.nav button{width:42px;height:42px}.topbar{padding:0 12px}.global-command{min-width:0;width:38px;height:36px;justify-content:center;padding:0}.global-command>span:nth-child(2),.global-command kbd{display:none}.topright{gap:6px}.topright .pill{font-size:8px;padding:5px 7px}.content{padding:18px 12px 32px}.command-palette{padding-top:7vh}.command-foot{display:none}}
+
 </style>
 </head>
 <body>
@@ -277,23 +325,35 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
  <div class="brand"><div class="logo">E</div><div><strong>ENGAGE360</strong><small>Customer Intelligence & Automation</small></div></div>
  <div class="nav">
   <div class="navlabel">Workspace</div>
-  <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="navtext">Overview</span></button>
-  <button data-page="feed"><span class="ico">⇅</span><span class="navtext">Report feeds</span></button>
-  <button data-page="subscribers"><span class="ico">♙</span><span class="navtext">Subscribers</span></button>
-  <button data-page="segments"><span class="ico">◉</span><span class="navtext">Segments & rules</span></button>
+  <button class="active" data-page="dashboard" data-tip="Command centre" title="Command centre"><span class="ico">▦</span><span class="navtext">Overview</span></button>
+  <button data-page="feed" data-tip="Signal feeds" title="Signal feeds"><span class="ico">⇅</span><span class="navtext">Report feeds</span></button>
+  <button data-page="subscribers" data-tip="Audience intelligence" title="Audience intelligence"><span class="ico">♙</span><span class="navtext">Subscribers</span></button>
+  <button data-page="segments" data-tip="Segments & rules" title="Segments & rules"><span class="ico">◉</span><span class="navtext">Segments & rules</span></button>
   <div class="navlabel">Commercial</div>
-  <button data-page="products"><span class="ico">▣</span><span class="navtext">Product eligibility</span></button>
-  <button data-page="campaigns"><span class="ico">✉</span><span class="navtext">Email campaigns</span></button>
-  <button data-page="engagement"><span class="ico">◉</span><span class="navtext">Email & MyExtras monitor</span></button>
-  <button data-page="campaignManager"><span class="ico">⚙</span><span class="navtext">Campaign manager</span></button>
-  <button data-page="reports"><span class="ico">▤</span><span class="navtext">Analytics & audit</span></button>
+  <button data-page="products" data-tip="Offer intelligence" title="Offer intelligence"><span class="ico">▣</span><span class="navtext">Product eligibility</span></button>
+  <button data-page="campaigns" data-tip="Message studio" title="Message studio"><span class="ico">✉</span><span class="navtext">Email campaigns</span></button>
+  <button data-page="engagement" data-tip="Journey observability" title="Journey observability"><span class="ico">◉</span><span class="navtext">Email & MyExtras monitor</span></button>
+  <button data-page="campaignManager" data-tip="Campaign orchestration" title="Campaign orchestration"><span class="ico">⚙</span><span class="navtext">Campaign manager</span></button>
+  <button data-page="reports" data-tip="Performance intelligence" title="Performance intelligence"><span class="ico">▤</span><span class="navtext">Analytics & audit</span></button>
   <div class="navlabel">Administration</div>
-  <button data-page="settings"><span class="ico">⚙</span><span class="navtext">Data & settings</span></button>
+  <button data-page="settings" data-tip="System controls" title="System controls"><span class="ico">⚙</span><span class="navtext">Data & settings</span></button>
  </div>
  <div class="sidefoot">ENGAGE360 · VERSION 1.0<br>SIMULATION ENVIRONMENT<br>All data and transactions are simulated.</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="crumb"><strong style="color:var(--ink);letter-spacing:.4px">ENGAGE360</strong> &nbsp; / &nbsp; <b id="crumb">Overview</b></div><div class="topright"><span class="pill">● SIMULATION MODE</span><div class="avatar">A</div></div></header>
+ <header class="topbar"><div class="crumb"><strong style="color:var(--ink);letter-spacing:.4px">ENGAGE360</strong><span class="topbar-separator">/</span><b id="crumb">Overview</b></div><div class="topright"><button class="global-command" type="button" onclick="openCommandPalette()"><span>⌕</span><span>Find anything or run a command</span><kbd>Ctrl K</kbd></button><span class="pill">● SIMULATION MODE</span><div class="avatar">A</div></div></header>
+ <div class="command-palette" id="commandPalette" aria-hidden="true"><div class="command-scrim" onclick="closeCommandPalette()"></div><div class="command-dialog" role="dialog" aria-modal="true" aria-label="ENGAGE360 command navigation"><div class="command-search"><span>⌕</span><input id="commandSearch" type="text" placeholder="Jump to a workspace, tool or intelligence view…" oninput="filterCommandItems(this.value)" onkeydown="commandSearchKey(event)"><kbd>ESC</kbd></div><div class="command-caption">WORKSPACE NAVIGATION</div><div id="commandItems" class="command-items">
+ <button data-command="dashboard" onclick="commandGo('dashboard')"><i>⌘</i><span><b>Command centre</b><small>Live campaign operations and intelligence</small></span><kbd>01</kbd></button>
+ <button data-command="feed" onclick="commandGo('feed')"><i>⇅</i><span><b>Signal feeds</b><small>Import and inspect incoming reports</small></span><kbd>02</kbd></button>
+ <button data-command="subscribers" onclick="commandGo('subscribers')"><i>♙</i><span><b>Audience intelligence</b><small>Subscriber profiles and audience signals</small></span><kbd>03</kbd></button>
+ <button data-command="segments" onclick="commandGo('segments')"><i>◉</i><span><b>Segments & decision rules</b><small>Define who qualifies and why</small></span><kbd>04</kbd></button>
+ <button data-command="products" onclick="commandGo('products')"><i>◇</i><span><b>Offer intelligence</b><small>Product catalogue and eligibility</small></span><kbd>05</kbd></button>
+ <button data-command="campaigns" onclick="commandGo('campaigns')"><i>✉</i><span><b>Message studio</b><small>Build and preview campaign messages</small></span><kbd>06</kbd></button>
+ <button data-command="engagement" onclick="commandGo('engagement')"><i>⌁</i><span><b>Journey observability</b><small>Email, MyExtras and conversion signals</small></span><kbd>07</kbd></button>
+ <button data-command="campaignManager" onclick="commandGo('campaignManager')"><i>⟡</i><span><b>Campaign orchestration</b><small>Control campaign workflows</small></span><kbd>08</kbd></button>
+ <button data-command="reports" onclick="commandGo('reports')"><i>▤</i><span><b>Performance intelligence</b><small>Analytics, outcomes and audit trail</small></span><kbd>09</kbd></button>
+ <button data-command="settings" onclick="commandGo('settings')"><i>⚙</i><span><b>System controls</b><small>Data, rules and environment settings</small></span><kbd>10</kbd></button>
+ </div><div class="command-foot"><span>Navigate instantly without leaving your current workflow</span><span><kbd>↑</kbd><kbd>↓</kbd> select · <kbd>↵</kbd> open</span></div></div></div>
  <div class="content">
   <section id="page-dashboard" class="page">
 <div class="ops-head"><div><div class="ops-kicker"><i></i> ENGAGE360 INTELLIGENCE SYSTEM <span>SIMULATION NODE 01</span></div><h1>AI Engagement Command Centre</h1><p>Monitor subscriber signals, campaign routing, offer intelligence and MyExtras customer activity.</p></div><div class="ops-head-actions"><span class="ops-live"><i></i> SYSTEM ONLINE · DEMO</span><button class="btn primary" onclick="runFeed()">▶ Run workflow</button></div></div>
@@ -443,7 +503,14 @@ let cfg={data:85,voice:85,inactive:30,low:2};
 const $=id=>document.getElementById(id);
 const money=n=>"BND "+Number(n||0).toFixed(2);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=({dashboard:"Overview",feed:"Report feeds",subscribers:"Subscribers",segments:"Segments & rules",products:"Product eligibility",campaigns:"Email campaigns",reports:"Analytics & audit",settings:"Data & settings",engagement:"Email & MyExtras monitor",campaignManager:"Campaign manager"})[page];renderAll();}
+function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));const target=$("page-"+page);if(!target)return;target.classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=({dashboard:"Command centre",feed:"Signal feeds",subscribers:"Audience intelligence",segments:"Segments & rules",products:"Offer intelligence",campaigns:"Message studio",reports:"Performance intelligence",settings:"System controls",engagement:"Journey observability",campaignManager:"Campaign orchestration"})[page]||"Workspace";closeCommandPalette();renderAll();}
+function openCommandPalette(){const p=$("commandPalette");p.classList.add("open");p.setAttribute("aria-hidden","false");$("commandSearch").value="";filterCommandItems("");setTimeout(()=>$("commandSearch").focus(),30);}
+function closeCommandPalette(){const p=$("commandPalette");if(!p)return;p.classList.remove("open");p.setAttribute("aria-hidden","true");}
+function commandGo(page){go(page);}
+function filterCommandItems(query){const q=String(query||"").toLowerCase();document.querySelectorAll("#commandItems button").forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q));}
+function commandSearchKey(event){if(event.key==="Escape"){closeCommandPalette();return;}if(event.key==="Enter"){const first=[...document.querySelectorAll("#commandItems button")].find(b=>!b.hidden);if(first)first.click();}if(event.key==="ArrowDown"){event.preventDefault();const first=[...document.querySelectorAll("#commandItems button")].find(b=>!b.hidden);if(first)first.focus();}}
+document.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();openCommandPalette();}if(event.key==="Escape")closeCommandPalette();});
+
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 function classify(s){
  if(Number(s.last_activity_days)>=cfg.inactive)return "Inactive";
