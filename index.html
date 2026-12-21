@@ -265,6 +265,9 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
 .ops-bottom-grid>.ops-panel:nth-child(3){background:linear-gradient(145deg,#fff 0%,#f5f1ff 100%)!important}
 @media(max-width:650px){.takeup-head{align-items:flex-start}.takeup-actions{flex-direction:column;align-items:flex-end}.takeup-preview-foot{flex-wrap:wrap}#takeupPreviewList{grid-template-columns:1fr}}
 
+
+/* Live demo journey stream */
+.demo-stream{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin:0 0 18px}.demo-stream .panel{background:linear-gradient(135deg,#eef7fb,#f4f1fb 58%,#eef8f2);border-color:#dce9ef}.demo-stream-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.demo-stream-head h2{font-size:14px;margin:3px 0}.demo-stream-meta{font-size:10px;color:#71818a}.demo-event-list{display:grid;gap:7px;max-height:220px;overflow:auto}.demo-event{display:grid;grid-template-columns:8px 1fr auto;gap:9px;align-items:center;background:#ffffffc9;border:1px solid #e5edf0;border-radius:9px;padding:8px 10px;animation:demoArrival .35s ease}.demo-event i{width:7px;height:7px;border-radius:50%;background:#168c76;box-shadow:0 0 0 4px #dff3ec}.demo-event b{display:block;font-size:10px;color:#28495a}.demo-event small{display:block;font-size:9px;color:#80909a;margin-top:2px}.demo-event time{font-size:8px;color:#8b9aa2}.demo-email{background:linear-gradient(145deg,#f2edfb,#eef6ff)!important}.demo-email-preview{background:white;border:1px solid #e4e7f0;border-radius:12px;padding:12px;margin:10px 0}.demo-email-preview b{font-size:11px;color:#3d4d72}.demo-email-preview p{font-size:10px;color:#69788b;line-height:1.55;margin:6px 0}.demo-email-actions{display:flex;gap:8px;flex-wrap:wrap}.demo-email-actions .btn{font-size:10px}.demo-stats{display:flex;gap:14px;flex-wrap:wrap}.demo-stats b{display:block;font-size:18px;color:#176b50}.demo-stats small{font-size:9px;color:#71818a}.demo-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20a77b;box-shadow:0 0 0 4px #d9f2e8;margin-right:5px;animation:demoPulse 1.6s infinite}@keyframes demoPulse{50%{box-shadow:0 0 0 7px #d9f2e800}}@keyframes demoArrival{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(max-width:900px){.demo-stream{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -311,6 +314,14 @@ body{background:#f6f8f7!important;color:#182d2a!important;font-family:"Plus Jaka
   </div>
   <div class="takeup-visual"><div class="takeup-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="takeup-note"><b id="takeupLatest">Waiting for customer activity</b><span id="takeupConversion">No purchases recorded yet</span></div></div>
  </div>
+</div>
+<div class="demo-stream" id="demoStreamPanel">
+ <div class="panel"><div class="demo-stream-head"><div><span class="ops-label">SIMULATED CUSTOMER ACTIVITY</span><h2>Live journey feed</h2><div class="demo-stream-meta"><span class="demo-live-dot"></span><span id="demoFeedStatus">Connecting to daily demo dataset…</span></div></div><span class="status green">DEMO LIVE</span></div>
+ <div class="demo-stats"><div><b id="demoTargetCount">—</b><small>DAILY TARGETS</small></div><div><b id="demoOpenCount">—</b><small>EMAIL OPENS</small></div><div><b id="demoClickCount">—</b><small>LINK CLICKS</small></div><div><b id="demoPurchaseCount">—</b><small>DEMO PURCHASES</small></div></div>
+ <div class="demo-event-list" id="demoEventList" style="margin-top:12px"><div class="empty">Loading simulated events…</div></div></div>
+ <div class="panel demo-email"><div class="demo-stream-head"><div><span class="ops-label">CAMPAIGN DELIVERY · EMAIL</span><h2>WCNA campaign preview</h2><div class="demo-stream-meta">Email replaces SMS for this test journey.</div></div><span class="status blue">SIMULATED</span></div>
+ <div class="demo-email-preview"><b>Subject: A data boost picked for you</b><p>Hello! Enjoy a personalised Easi data offer. Open MyExtras to view your eligible add-on and complete the demo purchase.</p><span class="tag">WCNA · Campaign 002</span><span class="tag">Personalised link</span></div>
+ <div class="demo-email-actions"><button class="btn primary" onclick="openDemoMyExtras()">Open customer MyExtras ↗</button><button class="btn" onclick="refreshDemoJourney()">Refresh activity</button></div><p class="tiny muted" style="margin:10px 0 0">No email is sent. The campaign inbox and customer events are simulated; MyExtras interactions in this browser are recorded locally.</p></div>
 </div>
 <div class="ops-main-grid"><div class="ops-panel routing-panel"><div class="ops-panel-head"><div><span class="ops-label">INTELLIGENCE FLOW · LIVE SIMULATION</span><h2>Campaign routing map</h2><p>Subscriber data moving through decision and engagement stages</p></div><span class="ops-live"><i></i> LIVE VIEW</span></div>
 <div class="route-labels"><span>INTAKE</span><span>CLASSIFY</span><span>REVIEW</span><span>FALLBACK</span><span>DELIVER</span></div>
@@ -603,5 +614,35 @@ function exportEligibility(){downloadCSV("product_eligibility.csv",[["segment","
 function downloadJSON(){let blob=new Blob([JSON.stringify({subs,addons,eligibility,cfg,smsQueue,audit,feedHistory},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="telecom-simulator-export.json";a.click();URL.revokeObjectURL(a.href);}
 function resetDemo(){if(!confirm("Reset all demo data, rules and generated activity?"))return;subs=structuredClone(initialSubs);addons=structuredClone(initialAddons);eligibility=structuredClone(initialEligibility);smsQueue=[];audit=[];activity=[];feedHistory=[];runNo=0;sent=0;cfg={data:85,voice:85,inactive:30,low:2};$("m-sms").textContent="0";$("m-offers").textContent="0";$("m-exceptions").textContent="0";renderAll();}
 renderAll();updateTakeupWindow();setInterval(updateTakeupWindow,2500);window.addEventListener("storage",updateTakeupWindow);
+
+let demoDataset=null,demoFeedCursor=0,demoFeedTimer=null;
+async function refreshDemoJourney(){
+ const status=document.getElementById("demoFeedStatus");
+ try{
+  const response=await fetch("./data/demo-data.json?refresh="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("Dataset not available");
+  demoDataset=await response.json();
+  if(status)status.textContent="Daily dataset · "+demoDataset.demo_date+" · refreshed "+new Date(demoDataset.generated_at).toLocaleTimeString();
+  const ev=Array.isArray(demoDataset.events)?demoDataset.events:[];
+  const count=(type)=>ev.filter(x=>x.type===type).length;
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  set("demoTargetCount",demoDataset.targetable_count||0);
+  set("demoOpenCount",count("email_opened"));
+  set("demoClickCount",count("link_clicked")+count("myextras_visit"));
+  set("demoPurchaseCount",count("purchase_simulated"));
+  demoFeedCursor=0;renderDemoJourneyEvents();
+ }catch(error){if(status)status.textContent="Demo dataset not loaded · "+error.message;}
+}
+function renderDemoJourneyEvents(){
+ const target=document.getElementById("demoEventList");if(!target||!demoDataset)return;
+ const ev=(demoDataset.events||[]).slice().sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
+ if(!ev.length){target.innerHTML='<div class="empty">Daily demo data will appear after the first scheduled refresh.</div>';return;}
+ const visible=ev.slice(0,Math.min(6,Math.max(3,demoFeedCursor+1)));
+ target.innerHTML=visible.map(e=>{const label=String(e.type||"activity").replaceAll("_"," ");return '<div class="demo-event"><i></i><div><b>'+esc(label)+'</b><small>'+esc(e.subscriber_id)+' · '+esc(e.offer||"WCNA campaign")+'</small></div><time>'+new Date(e.timestamp).toLocaleTimeString()+'</time></div>';}).join("");
+ demoFeedCursor=Math.min(demoFeedCursor+1,ev.length-1);
+}
+function openDemoMyExtras(){window.open("./myextras.html?demo=SUB1001&campaign=WCNA-DEMO-002","_blank","noopener");}
+refreshDemoJourney();setInterval(()=>{renderDemoJourneyEvents();},4500);setInterval(refreshDemoJourney,60000);
+
 </script>
 </body></html>
