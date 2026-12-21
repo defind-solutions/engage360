@@ -644,17 +644,60 @@ async function refreshDemoJourney(){
   demoFeedCursor=0;renderDemoJourneyEvents();renderDeliveryOps();
  }catch(error){if(status)status.textContent="Demo dataset not loaded · "+error.message;}
 }
-function renderDeliveryOps(){if(!demoDataset)return;const subs=demoDataset.subscribers||[],targets=subs.filter(p=>p.marketing_opt_in==="yes"&&p.account_status==="Active");const total=targets.length,failed=targets.filter((p,i)=>i%17===4||p.balance_bnd<2).slice(0,12),delivered=total-failed.length;const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};put("mailSent",total);put("smsSent",total);put("mailDelivered",delivered+" delivered (demo)");put("smsDelivered",(delivered-2)+" delivered (demo)");put("mailFailed",failed.length+" failed");put("smsFailed",(failed.length+2)+" failed");const m=document.getElementById("mailTrack"),s=document.getElementById("smsTrack");if(m)m.style.width=(total?delivered/total*100:0)+"%";if(s)s.style.width=(total?(delivered-2)/total*100:0)+"%";const campaigns=[["WCNA · Easi Data Boost","Email + SMS"],["Weekend Data Pack","Email"],["Voice Saver Retention","SMS"]];const cl=document.getElementById("deliveryCampaignList");if(cl)cl.innerHTML=campaigns.map((c,i)=>'<div class="delivery-campaign"><b>'+c[0]+'</b><span>'+c[1]+' · '+(i===0?"Running":"Queued")+'</span></div>').join("");put("campaignWindowCount",campaigns.length+" ACTIVE");put("failureCount",failed.length+2+" flagged");const fl=document.getElementById("deliveryFailureList");if(fl){const reasons=["Mailbox unavailable (demo)","Address rejected (demo)","Temporary delivery timeout (demo)","Recipient opted out (demo)","Number unreachable (demo)","Carrier rejection (demo)"];const rows=failed.slice(0,6).map((p,i)=>'<div class="delivery-failure"><b>'+esc(p.subscriber_id)+' · '+(i%2===0?"Email":"SMS")+'</b><small>'+reasons[(i+(p.balance_bnd<2?4:0))%reasons.length]+'</small></div>');fl.innerHTML=rows.join("")||"<span>No failed recipients in this demo batch.</span>";}}
+let liveOps={emailSent:0,smsSent:0,emailDelivered:0,smsDelivered:0,emailFailed:0,smsFailed:0,opens:0,clicks:0,purchases:0,events:[],tick:0};
+function renderDeliveryOps(){
+ if(!demoDataset)return;
+ const subs=demoDataset.subscribers||[];
+ const targets=subs.filter(p=>p.marketing_opt_in==="yes"&&p.account_status==="Active");
+ const total=targets.length;
+ liveOps={emailSent:total,smsSent:total,emailDelivered:Math.max(0,total-5),smsDelivered:Math.max(0,total-7),emailFailed:5,smsFailed:7,opens:(demoDataset.events||[]).filter(e=>e.type==="email_opened").length,clicks:(demoDataset.events||[]).filter(e=>["link_clicked","myextras_visit"].includes(e.type)).length,purchases:(demoDataset.events||[]).filter(e=>e.type==="purchase_simulated").length,events:(demoDataset.events||[]).slice().sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp))).slice(0,10),tick:0};
+ renderLiveOps();
+}
+function renderLiveOps(){
+ const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+ const totalMail=liveOps.emailDelivered+liveOps.emailFailed,totalSms=liveOps.smsDelivered+liveOps.smsFailed;
+ put("mailSent",liveOps.emailSent.toLocaleString());put("smsSent",liveOps.smsSent.toLocaleString());
+ put("mailDelivered",liveOps.emailDelivered.toLocaleString()+" delivered (demo)");put("smsDelivered",liveOps.smsDelivered.toLocaleString()+" delivered (demo)");
+ put("mailFailed",liveOps.emailFailed+" failed");put("smsFailed",liveOps.smsFailed+" failed");
+ const m=document.getElementById("mailTrack"),s=document.getElementById("smsTrack");
+ if(m)m.style.width=(totalMail?liveOps.emailDelivered/totalMail*100:0)+"%";
+ if(s)s.style.width=(totalSms?liveOps.smsDelivered/totalSms*100:0)+"%";
+ put("demoOpenCount",liveOps.opens.toLocaleString());put("demoClickCount",liveOps.clicks.toLocaleString());put("demoPurchaseCount",liveOps.purchases.toLocaleString());
+ const campaigns=[["WCNA · Easi Data Boost","Email + SMS"],["Weekend Data Pack","Email"],["Voice Saver Retention","SMS"]];
+ const cl=document.getElementById("deliveryCampaignList");
+ if(cl)cl.innerHTML=campaigns.map((c,i)=>'<div class="delivery-campaign"><b>'+c[0]+'</b><span>'+c[1]+' · '+(i===0?"Dispatching":"Monitoring")+'</span></div>').join("");
+ put("campaignWindowCount",campaigns.length+" ACTIVE");put("failureCount",(liveOps.emailFailed+liveOps.smsFailed)+" flagged");
+ const fl=document.getElementById("deliveryFailureList");
+ if(fl){const rows=liveOps.events.filter(e=>e.type==="delivery_failed").slice(0,5).map(e=>'<div class="delivery-failure"><b>'+esc(e.subscriber_id||"SUB10XX")+' · '+esc(e.channel||"Email")+'</b><small>'+esc(e.reason||"Temporary delivery failure (demo)")+'</small></div>');fl.innerHTML=rows.join("")||'<span>No new failed attempts in the latest demo window.</span>';}
+}
+function tickLiveOps(){
+ if(!demoDataset)return;
+ liveOps.tick++;
+ const subs=demoDataset.subscribers||[];
+ const eligible=subs.filter(p=>p.marketing_opt_in==="yes"&&p.account_status==="Active");
+ const person=eligible[(liveOps.tick*7)%Math.max(1,eligible.length)]||{subscriber_id:"SUB1001"};
+ const now=new Date().toISOString();
+ const roll=Math.random();
+ const event={subscriber_id:person.subscriber_id,offer:["Easi Data Boost","Weekend Data Pack","Voice Saver"][liveOps.tick%3],timestamp:now,type:"email_sent_simulated"};
+ liveOps.emailSent++;liveOps.emailDelivered++;
+ if(liveOps.tick%2===0){liveOps.smsSent++;liveOps.smsDelivered++;event.type="sms_sent_simulated";event.channel="SMS";}
+ if(roll<.16){event.type="delivery_failed";event.channel=liveOps.tick%2===0?"SMS":"Email";event.reason=["Mailbox unavailable (demo)","Recipient unreachable (demo)","Temporary gateway timeout (demo)","Address rejected (demo)"][liveOps.tick%4];if(event.channel==="SMS"){liveOps.smsFailed++;liveOps.smsSent++;}else{liveOps.emailFailed++;liveOps.emailSent++;}}
+ else if(roll<.48){event.type="email_opened";liveOps.opens++;}
+ else if(roll<.72){event.type="link_clicked";liveOps.clicks++;}
+ else if(roll<.82){event.type="myextras_visit";liveOps.clicks++;}
+ else if(roll<.9){event.type="offer_selected";liveOps.clicks++;}
+ else {event.type="purchase_simulated";liveOps.purchases++;}
+ liveOps.events.unshift(event);liveOps.events=liveOps.events.slice(0,12);
+ renderLiveOps();renderDemoJourneyEvents();
+}
 function renderDemoJourneyEvents(){
  const target=document.getElementById("demoEventList");if(!target||!demoDataset)return;
- const ev=(demoDataset.events||[]).slice().sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
- if(!ev.length){target.innerHTML='<div class="empty">Daily demo data will appear after the first scheduled refresh.</div>';return;}
- const visible=Array.from({length:Math.min(6,ev.length)},(_,i)=>ev[(demoFeedCursor+i)%ev.length]);
- target.innerHTML=visible.map(e=>{const label=String(e.type||"activity").replaceAll("_"," ");return '<div class="demo-event"><i></i><div><b>'+esc(label)+'</b><small>'+esc(e.subscriber_id)+' · '+esc(e.offer||"WCNA campaign")+'</small></div><time>'+new Date(e.timestamp).toLocaleTimeString()+'</time></div>';}).join("");
- demoFeedCursor=(demoFeedCursor+1)%ev.length;
+ const events=liveOps.events.length?liveOps.events:(demoDataset.events||[]).slice().sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp)));
+ if(!events.length){target.innerHTML='<div class="empty">Waiting for simulated campaign activity…</div>';return;}
+ target.innerHTML=events.slice(0,6).map(e=>{const label=String(e.type||"activity").replaceAll("_"," ");return '<div class="demo-event"><i></i><div><b>'+esc(label)+'</b><small>'+esc(e.subscriber_id||"SUB1001")+' · '+esc(e.offer||"WCNA campaign")+'</small></div><time>'+new Date(e.timestamp).toLocaleTimeString()+'</time></div>';}).join("");
 }
 function openDemoMyExtras(){window.open("./myextras.html?demo=SUB1001&campaign=WCNA-DEMO-002","_blank","noopener");}
-refreshDemoJourney();setInterval(()=>{renderDemoJourneyEvents();},4500);setInterval(refreshDemoJourney,60000);
+refreshDemoJourney();setInterval(tickLiveOps,2200);setInterval(refreshDemoJourney,60000);
 
 </script>
 </body></html>
